@@ -90,10 +90,10 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
                     <dt className="label text-muted">{text.metaRole}</dt>
                     <dd className="mt-1.5">{project.role}</dd>
                   </div>
-                  <div>
+                  {project.period && <div>
                     <dt className="label text-muted">{text.metaPeriod}</dt>
                     <dd className="mt-1.5">{project.period}</dd>
-                  </div>
+                  </div>}
                   <div>
                     <dt className="label text-muted">{text.metaStatus}</dt>
                     <dd className="mt-1.5">{project.status}</dd>
@@ -210,6 +210,27 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
             </div>
           </div>
         </section>
+
+        {Boolean(project.references?.length) && (
+          <section className="border-b border-line" aria-labelledby="references-title">
+            <div className="shell grid gap-7 py-10 md:py-14 lg:grid-cols-[.34fr_1fr] lg:gap-14">
+              <h2 id="references-title" className="text-2xl font-semibold tracking-[-.045em] md:text-3xl">Explore it yourself</h2>
+              <ul className="divide-y divide-line border-y border-line">
+                {project.references?.map(reference => (
+                  <li key={reference.href}>
+                    <a href={reference.href} target="_blank" rel="noopener noreferrer" className="group block py-5">
+                      <span className="flex items-center justify-between gap-4 font-medium group-hover:text-forest">
+                        {reference.label}<span aria-hidden="true">↗</span>
+                      </span>
+                      <span className="mt-2 block text-sm leading-6 text-muted">{reference.description}</span>
+                      <span className="sr-only"> (opens in a new tab)</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        )}
 
         {related.length > 0 && (
           <section className="border-b border-line bg-panel" aria-label={text.relatedHeading}>

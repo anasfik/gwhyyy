@@ -11,7 +11,7 @@ export const projectPresentation: Record<string, { note: string; logo?: string; 
   },
   "dart-openai": {
     note: "The Dart package I built to make OpenAI easier to use in Flutter.",
-    initials: "DO",
+    logo: "/work/openai-logo.svg",
     color: "#176b57",
   },
   gathr: {

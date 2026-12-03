@@ -10,7 +10,7 @@ export function generateMetadata(): Metadata {
   const { seo, copy } = getSiteContent();
   const url = `${seo.url}/contact`;
   return {
-    title: "Discuss Your Project",
+    title: copy.nav.primaryCta,
     description: copy.contactPage.body,
     alternates: { canonical: url },
     openGraph: { url, title: `Contact — ${copy.brand.name}`, description: copy.contactPage.body, images: [{ url: "/opengraph-image", width: 1200, height: 630 }] },

@@ -1,0 +1,25 @@
+:root {
+  color-scheme: light dark;
+  --policy-paper: #fff;
+  --policy-ink: #1a1a1a;
+  --policy-muted: #666;
+  --policy-accent: #176b4d;
+  --policy-panel: #f2f4f3;
+  --policy-line: #e3e6e4;
+  background: var(--policy-paper);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --policy-paper: #121611;
+    --policy-ink: #ecf0e7;
+    --policy-muted: #afb9a8;
+    --policy-accent: #abd691;
+    --policy-panel: #1a2018;
+    --policy-line: #404b3b;
+  }
+}
+body { color: var(--policy-ink); }
+h2, a { color: var(--policy-accent); }
+.meta, footer { color: var(--policy-muted); }
+code { background: var(--policy-panel); }
+.nav, footer { border-color: var(--policy-line); }

@@ -8,13 +8,14 @@ import { projectPresentation } from "./project-presentation";
 
 export default function ProjectLogoStrip({ projects }: { projects: Project[] }) {
   const scroll = useRef<HTMLDivElement>(null);
-  const [paused, setPaused] = useState(true);
   const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const [stopped, setStopped] = useState(false);
   const [reduced, setReduced] = useState(true);
 
   useEffect(() => {
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const preference = () => { setReduced(media.matches); setPaused(media.matches); };
+    const preference = () => setReduced(media.matches);
     preference();
     media.addEventListener("change", preference);
     return () => media.removeEventListener("change", preference);
@@ -43,7 +44,7 @@ export default function ProjectLogoStrip({ projects }: { projects: Project[] }) 
       updateFocus();
     };
     const tick = (now: number) => {
-      if (last && visible && !document.hidden && !paused && !hovered && !reduced && groups.length > 1) {
+      if (last && visible && !document.hidden && !hovered && !focused && !stopped && !reduced && groups.length > 1) {
         remainder += Math.min(now - last, 50) * 0.028;
         const step = Math.floor(remainder);
         viewport.scrollLeft += step;
@@ -52,7 +53,7 @@ export default function ProjectLogoStrip({ projects }: { projects: Project[] }) 
         if (length > 0 && viewport.scrollLeft >= length) viewport.scrollLeft -= length;
       }
       last = now;
-      if (!paused && !reduced) frame = window.requestAnimationFrame(tick);
+      if (!hovered && !focused && !stopped && !reduced) frame = window.requestAnimationFrame(tick);
     };
     const resize = new ResizeObserver(measure);
     const intersection = new IntersectionObserver(entries => { visible = entries[0].isIntersecting; });
@@ -60,33 +61,30 @@ export default function ProjectLogoStrip({ projects }: { projects: Project[] }) 
     intersection.observe(viewport);
     viewport.addEventListener("scroll", updateFocus, { passive: true });
     measure();
-    if (!paused && !reduced) frame = window.requestAnimationFrame(tick);
+    if (!hovered && !focused && !stopped && !reduced) frame = window.requestAnimationFrame(tick);
     return () => {
       window.cancelAnimationFrame(frame);
       resize.disconnect();
       intersection.disconnect();
       viewport.removeEventListener("scroll", updateFocus);
     };
-  }, [paused, hovered, reduced, projects]);
+  }, [hovered, focused, stopped, reduced, projects]);
 
   if (!projects.length) return null;
   return (
     <section aria-label="Projects and teams" className="brand-strip border-b border-line">
       <div className="shell flex items-center justify-between gap-4 pt-5">
         <p className="text-xs text-muted">Built by me. Built with others.</p>
-        <button type="button" className="motion-control px-3 text-xs" disabled={reduced} onClick={() => setPaused(value => !value)} aria-label={`${paused ? "Play logo strip" : "Pause logo strip"}${reduced ? " (reduced motion enabled)" : ""}`}>
-          {paused ? "Play" : "Pause"}
-        </button>
       </div>
       <div
         ref={scroll}
         className="brand-scroll"
         onMouseEnter={() => setHovered(true)}
-        onMouseLeave={() => setHovered(false)}
-        onFocusCapture={() => setPaused(true)}
-        onPointerDown={() => setPaused(true)}
-        onWheel={() => setPaused(true)}
-        onKeyDown={() => setPaused(true)}
+        onMouseLeave={() => { setHovered(false); setStopped(false); }}
+        onPointerDown={() => setStopped(true)}
+        onWheel={() => setStopped(true)}
+        onFocusCapture={() => setFocused(true)}
+        onBlurCapture={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false); }}
       >
         <div className="brand-track">
           {[0, 1].map(copy => (
@@ -96,9 +94,11 @@ export default function ProjectLogoStrip({ projects }: { projects: Project[] }) 
                 return (
                   <li key={project.slug} className="brand-item" style={{ "--brand-color": presentation?.color || "#1d4a2a" } as CSSProperties}>
                     <Link href={`/work/${project.slug}`} className="brand-link" tabIndex={copy === 1 ? -1 : undefined}>
-                      {presentation?.logo
-                        ? <Image src={presentation.logo} alt="" width={40} height={40} className="brand-logo" />
-                        : <span className="brand-monogram" aria-hidden="true">{presentation?.initials || project.name.slice(0, 2)}</span>}
+                      <span className="brand-tile">
+                        {presentation?.logo
+                          ? <Image src={presentation.logo} alt="" width={40} height={40} className="brand-logo" />
+                          : <span className="brand-monogram" aria-hidden="true">{presentation?.initials || project.name.slice(0, 2)}</span>}
+                      </span>
                       <span>{project.name}</span>
                     </Link>
                   </li>

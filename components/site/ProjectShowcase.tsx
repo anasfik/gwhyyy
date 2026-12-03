@@ -68,7 +68,7 @@ export default function ProjectShowcase({ projects }: { projects: Project[] }) {
                 <Link href={`/work/${project.slug}`} className="showcase-link" tabIndex={index === current ? 0 : -1}>
                   <div className="showcase-image">
                     {image ? (
-                      <Image src={image.src} alt={image.alt} fill priority={index === 0} sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover object-top" />
+                      <Image src={image.src} alt={image.alt} fill loading={index === 0 ? "eager" : "lazy"} fetchPriority={index === 0 ? "high" : "auto"} sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover object-top" />
                     ) : <span className="showcase-fallback">{project.name}</span>}
                     <span className="showcase-open" aria-hidden="true">↗</span>
                   </div>

@@ -33,7 +33,7 @@ export default function ProjectCard({ project, index, priority = false }: { proj
             <p className="mt-4 max-w-lg text-pretty leading-7 text-muted">{project.summary}</p>
             <p className="mt-5 flex flex-wrap gap-x-6 gap-y-1 border-t border-line pt-3 text-xs text-muted">
               <span><span className="label">Role</span> {project.role}</span>
-              <span><span className="label">Period</span> {project.period}</span>
+              {project.period && <span><span className="label">Period</span> {project.period}</span>}
             </p>
           </div>
           <div>

@@ -78,6 +78,7 @@ export default function ContactForm({ copy, email, services, stages, contactMeth
     if (status !== "sent" && status !== "error") return;
     const target = status === "sent" ? successRef.current : errorRef.current;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    target?.focus({ preventScroll: true });
     target?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
   }, [status]);
 
@@ -93,9 +94,12 @@ export default function ContactForm({ copy, email, services, stages, contactMeth
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setStatus("sending");
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 20_000);
     try {
       const response = await fetch("/api/contact", {
         method: "POST",
+        signal: controller.signal,
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ...form,
@@ -108,6 +112,8 @@ export default function ContactForm({ copy, email, services, stages, contactMeth
       setStatus("sent");
     } catch {
       setStatus("error");
+    } finally {
+      window.clearTimeout(timeout);
     }
   }
 
@@ -119,7 +125,7 @@ export default function ContactForm({ copy, email, services, stages, contactMeth
 
   if (status === "sent") {
     return (
-      <div ref={successRef} className="border border-forest bg-raised p-7 md:p-10" role="status" aria-live="polite">
+      <div ref={successRef} tabIndex={-1} className="border border-forest bg-raised p-7 md:p-10" role="status" aria-live="polite">
         <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-signal text-xl text-ink" aria-hidden="true">
           ✓
         </span>
@@ -224,7 +230,7 @@ export default function ContactForm({ copy, email, services, stages, contactMeth
       </div>
 
       {status === "error" && (
-        <p ref={errorRef} className="border border-danger bg-raised px-4 py-3 text-sm text-danger" role="alert">
+        <p ref={errorRef} tabIndex={-1} className="border border-danger bg-raised px-4 py-3 text-sm text-danger" role="alert">
           {copy.errorMessage}
         </p>
       )}

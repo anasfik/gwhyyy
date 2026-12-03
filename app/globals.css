@@ -19,6 +19,8 @@
   --portfolio-line: rgb(var(--color-line));
   --portfolio-surface: rgb(var(--color-panel));
   --portfolio-accent: rgb(var(--color-forest));
+  --brand-tile-bg: #f3f3f3;
+  --brand-tile-radius: 8px;
   --space-xs: .5rem;
   --space-s: 1rem;
   --space-m: 1.5rem;
@@ -256,11 +258,11 @@ summary:focus-visible {
   position: relative;
   overflow-x: auto;
   overscroll-behavior-x: contain;
-  scrollbar-width: thin;
-  scrollbar-color: var(--portfolio-line) transparent;
+  scrollbar-width: none;
 }
+.brand-scroll::-webkit-scrollbar { display: none; }
 .brand-track { display: flex; width: max-content; padding-block: var(--space-m) var(--space-l); }
-.brand-group { display: flex; align-items: center; gap: var(--space-xl); padding-inline: var(--space-m); }
+.brand-group { display: flex; min-width: 100vw; align-items: center; justify-content: space-around; gap: var(--space-xl); padding-inline: var(--space-m); }
 .brand-item { --focus: 0; flex-shrink: 0; }
 .brand-link {
   display: flex;
@@ -278,9 +280,19 @@ summary:focus-visible {
 }
 .brand-link:hover, .brand-link:focus-visible { filter: none; color: var(--brand-color); }
 @media (prefers-color-scheme: dark) {
-  .brand-logo[src$="reqistry-mark.svg"] { filter: invert(1); }
   .brand-link { color: var(--portfolio-ink); }
   .brand-link:hover, .brand-link:focus-visible { color: var(--portfolio-ink); }
+  /* the tile stays light in dark mode, so fallback marks need dark ink */
+  .brand-monogram { color: #1d4a2a; }
+}
+.brand-tile {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  flex-shrink: 0;
+  border-radius: var(--brand-tile-radius);
+  background: var(--brand-tile-bg);
 }
 .brand-logo { width: 2.5rem; height: 2.5rem; object-fit: contain; }
 .brand-monogram {

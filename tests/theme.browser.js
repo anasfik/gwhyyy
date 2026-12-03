@@ -13,6 +13,10 @@ async (page) => {
   const dark = await colors();
   assert(dark.background === "rgb(18, 22, 17)", "System dark background missing");
   assert(dark.scheme.includes("dark"), "Native controls do not support dark mode");
+  const tile = await page.locator(".brand-tile").first().evaluate(el => getComputedStyle(el).backgroundColor);
+  assert(tile === "rgb(243, 243, 243)", "Logo tile changed color in dark mode");
+  const reqistryFilter = await page.locator('.brand-logo[src$="reqistry-mark.svg"]').first().evaluate(el => getComputedStyle(el).filter);
+  assert(reqistryFilter === "none", "Reqistry mark still inverted on the light tile");
   await page.emulateMedia({ colorScheme: "light" });
   await page.waitForFunction(() => getComputedStyle(document.body).backgroundColor === "rgb(243, 244, 238)");
   const light = await colors();
