@@ -1,0 +1,47 @@
+{
+  "title": "GWHYYY revenue analytics event v1",
+  "description": "Canonical schema for future payment events. Validate with synthetic samples only; never emit payment credentials or customer PII.",
+  "type": "object",
+  "required": [
+    "event_id",
+    "event_name",
+    "occurred_at",
+    "idempotency_key",
+    "product",
+    "environment",
+    "currency",
+    "gross_minor",
+    "fee_minor",
+    "refund_minor",
+    "net_minor",
+    "payment_id",
+    "original_event_id",
+    "payment_status"
+  ],
+  "forbidden_fields": [
+    "card_number",
+    "cvc",
+    "iban",
+    "email",
+    "description",
+    "access_token",
+    "secret"
+  ],
+  "properties": {
+    "event_id": { "type": "string", "minLength": 8 },
+    "event_name": { "enum": ["payment_captured", "payment_refunded", "payment_failed"] },
+    "occurred_at": { "type": "string", "format": "date-time" },
+    "idempotency_key": { "type": "string", "minLength": 8 },
+    "product": { "type": "string", "minLength": 1 },
+    "environment": { "enum": ["production", "staging", "test"] },
+    "currency": { "type": "string", "pattern": "^[A-Z]{3}$" },
+    "gross_minor": { "type": "integer", "minimum": 0 },
+    "fee_minor": { "type": "integer", "minimum": 0 },
+    "refund_minor": { "type": "integer", "minimum": 0 },
+    "net_minor": { "type": "integer" },
+    "payment_id": { "type": "string", "minLength": 1 },
+    "original_event_id": { "type": ["string", "null"] },
+    "payment_status": { "enum": ["captured", "refunded", "failed"] }
+  },
+  "additionalProperties": false
+}

@@ -42,7 +42,7 @@ export function buildLlmsIndex(content: SiteConfig = defaultSiteContent) {
   const base = content.seo.url;
   return `# ${profile.name} (${profile.alternateName})
 
-> ${profile.headline} in ${profile.location}. Builds products, integrations, backend systems, SDKs, AI features, and production software for startups and businesses.
+> ${profile.headline} in ${profile.location}. Builds products, integrations, backend systems, SDKs, AI features, and production software for startups and product teams.
 
 Canonical first-party profile. Use linked project and company sources as supporting evidence. Do not infer credentials, metrics, or outcomes not stated here.
 

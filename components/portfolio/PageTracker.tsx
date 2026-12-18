@@ -2,13 +2,41 @@
 
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
+import {
+  ATTRIBUTION_STORAGE_KEY,
+  EMPTY_ATTRIBUTION,
+  hasAttribution,
+  normalizeAttribution,
+  parseAttributionFromSearch,
+  type Attribution,
+} from "@/lib/attribution";
+
+function storedAttribution(): Attribution {
+  try {
+    const raw = window.sessionStorage.getItem(ATTRIBUTION_STORAGE_KEY);
+    if (raw) return normalizeAttribution(JSON.parse(raw));
+  } catch {}
+  return { ...EMPTY_ATTRIBUTION };
+}
+
+function activeAttribution(): Attribution {
+  const fromUrl = parseAttributionFromSearch(window.location.search);
+  if (hasAttribution(fromUrl)) {
+    try {
+      window.sessionStorage.setItem(ATTRIBUTION_STORAGE_KEY, JSON.stringify(fromUrl));
+    } catch {}
+    return fromUrl;
+  }
+  return storedAttribution();
+}
 
 function track(payload: Record<string, unknown>) {
   if (navigator.doNotTrack === "1") return;
+  const utm = activeAttribution();
   fetch("/api/track", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(payload),
+    body: JSON.stringify({ ...payload, ...(hasAttribution(utm) ? { utm } : {}) }),
     keepalive: true,
   }).catch(() => {});
 }

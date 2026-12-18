@@ -94,6 +94,7 @@ export default function ContactForm({ copy, email, services, stages, contactMeth
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setStatus("sending");
+    track("inquiry_submit");
     const controller = new AbortController();
     const timeout = window.setTimeout(() => controller.abort(), 20_000);
     try {

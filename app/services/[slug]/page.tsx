@@ -212,7 +212,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
             <h2 className="text-2xl font-semibold tracking-[-.04em]">{copy.servicesPage.ctaHeading}</h2>
             <p className="mt-3 max-w-xl text-sm leading-6 text-muted">This service is already selected in the form. Describe the problem; you can change the selection if another category fits better.</p>
             <Link href={`/contact?service=${service.slug}`} className="mt-6 inline-flex min-h-12 items-center bg-ink px-6 text-sm font-medium text-paper hover:bg-forest">
-              Describe your project
+              {copy.nav.primaryCta}
             </Link>
           </section>
         </div>

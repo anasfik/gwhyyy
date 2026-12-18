@@ -99,7 +99,7 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
             {personal.phone && (
               <a href={`tel:${personal.phone}`} className="mt-2 block text-sm font-medium underline underline-offset-4">{personal.phone}</a>
             )}
-            <a href={links.calendly} target="_blank" rel="noopener noreferrer" className="mt-3 block text-sm text-muted underline underline-offset-4 hover:text-ink">Or schedule a 30-minute call ↗</a>
+            <a href={links.calendly} target="_blank" rel="noopener noreferrer" className="mt-3 block text-sm text-muted underline underline-offset-4 hover:text-ink">Or schedule a 30-minute call <span aria-hidden="true">↗</span></a>
           </div>
 
           <div className="border-t border-line pt-5">

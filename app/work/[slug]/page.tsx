@@ -105,10 +105,10 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
                 </dl>
                 <div className="mt-6 flex flex-wrap gap-3">
                   <a href={project.link} target="_blank" rel="noopener noreferrer" data-track={`project_external:${project.slug}`} className="inline-flex min-h-12 items-center bg-ink px-6 text-sm font-medium text-paper hover:bg-forest">
-                    {text.openCta} ↗
+                    {text.openCta} <span aria-hidden="true">↗</span>
                   </a>
                   <Link href={`/contact?service=${primaryContact}&from=${project.slug}`} data-track={`project_inquiry:${project.slug}`} className="inline-flex min-h-12 items-center border border-ink px-6 text-sm font-medium hover:bg-panel">
-                    Discuss similar work
+                    Start a similar project
                   </Link>
                 </div>
               </div>
@@ -257,7 +257,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
             </div>
             <div className="lg:justify-self-end">
               <Link href={`/contact?service=${primaryContact}&from=${project.slug}`} className="inline-flex min-h-12 items-center bg-ink px-6 text-sm font-medium text-paper hover:bg-forest">
-                Discuss a similar project
+                {copy.nav.primaryCta}
               </Link>
             </div>
           </div>

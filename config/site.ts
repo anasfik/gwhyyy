@@ -59,10 +59,10 @@ const siteConfig = {
   schemaVersion: 4,
   seo: {
     url: "https://gwhyyy.com",
-    title: "Mohamed Anas Fikhi — Software Engineer & Product Builder",
+    title: "Mohamed Anas Fikhi — Software Engineer for Products, APIs & AI",
     titleTemplate: "%s | GWHYYY",
     description:
-      "Independent software engineer and product builder helping startups and businesses ship SaaS, mobile apps, integrations, AI features, and production software.",
+      "Independent engineer who builds and ships SaaS products, mobile apps, API integrations, SDKs and AI features, working directly with founders and product teams, remotely worldwide.",
     keywords: [
       "Mohamed Anas Fikhi",
       "GWHYYY",
@@ -82,11 +82,11 @@ const siteConfig = {
     name: "Mohamed Anas Fikhi",
     handle: "GWHYYY",
     title: "Independent Software Engineer & Product Builder",
-    headline: "I build software. From complex integrations to complete products.",
+    headline: "AI-supercharged engineer who actually ships.",
     summary:
-      "I help startups and businesses turn ideas, technical challenges, and unfinished products into reliable, production-ready software.",
+      "I build and ship SaaS products, mobile apps, integrations, SDKs and AI features for startups and product teams.",
     bio:
-      "I am an independent software engineer and product builder based in Casablanca. I help startups and businesses turn ideas, technical challenges, and unfinished products into reliable, production-ready software. My work spans product engineering, integrations, AI features, and existing products, with Flutter, Dart, backend systems, APIs, and developer tooling as specializations.",
+      "I am an independent software engineer and product builder based in Casablanca, working remotely worldwide. I build and ship SaaS products, mobile apps, integrations, SDKs and AI features for startups and product teams. My specializations are Flutter and Dart, backend systems and APIs, and developer tooling.",
     email: "work@gwhyyy.com",
     phone: "+212760386573",
     location: "Casablanca, Morocco",
@@ -375,26 +375,25 @@ const siteConfig = {
         "Wrote installation, quickstart, and API documentation",
       ],
       results: [
-        "664 GitHub stars and 231 forks on 28 October 2026",
-        "576 pub.dev likes and 160/160 pub points",
-        "18k downloads shown on pub.dev",
-        "v8.0.0 with full API coverage",
+        "Typed clients for Responses, Chat, Realtime, Videos, Batch and fine-tuning",
+        "Streaming responses and tool calling in every client",
+        "Multiple isolated clients per provider and account, with no global state",
+        "Documentation and examples published with the package",
       ],
       stack: ["Dart", "Flutter", "OpenAI API", "SDK design", "Open source"],
       link: "https://pub.dev/packages/dart_openai",
-      signal: "664 GitHub stars / 18k pub downloads",
+      signal: "Typed Dart & Flutter SDK for OpenAI-compatible APIs",
       featured: true,
       order: 3,
       role: "Creator and maintainer",
-      period: "Ongoing",
       status: "Published",
       services: ["integrations-infrastructure", "ai-engineering"],
       architecture: ["Dart client", "Typed models", "Streaming", "OpenAI / compatible APIs"],
       media: [
         {
           src: "/work/dart-openai.webp",
-          alt: "pub.dev page for dart_openai version 8.0.0 showing 576 likes, 160 pub points, and 18k downloads",
-          caption: "dart_openai on pub.dev, October 2026.",
+          alt: "pub.dev package page for the dart_openai SDK",
+          caption: "dart_openai on pub.dev.",
           width: 1440,
           height: 950,
         },
@@ -428,11 +427,28 @@ const siteConfig = {
           ],
         },
         {
-          title: "Adoption",
+          title: "Staying current",
           body: [
-            "Adoption is public and verifiable on GitHub and pub.dev. The pub.dev page showed 576 likes, 160/160 points, and 18k downloads on 28 October 2026; GitHub showed 664 stars and 231 forks. The package is MIT licensed.",
-            "The project is a long-running maintenance commitment, not a one-off sample: releases track API changes and the issue tracker stays open.",
+            "OpenAI-compatible APIs move quickly. I maintain the package long-term, track API changes in releases, and keep the issue tracker open for problems and requests.",
+            "Teams get a typed client they can pin, upgrade deliberately, and keep across products instead of re-deriving transport and streaming in every app. The package is MIT licensed and public on GitHub and pub.dev.",
           ],
+        },
+      ],
+      references: [
+        {
+          label: "GitHub source",
+          href: "https://github.com/anasfik/openai",
+          description: "Public source, issues, and release history for the Dart OpenAI package.",
+        },
+        {
+          label: "pub.dev package",
+          href: "https://pub.dev/packages/dart_openai",
+          description: "Install the package in a Dart or Flutter project and read the quickstart.",
+        },
+        {
+          label: "pub.dev changelog",
+          href: "https://pub.dev/packages/dart_openai/changelog",
+          description: "What changed between releases, in the package’s own record.",
         },
       ],
     },
@@ -605,26 +621,25 @@ const siteConfig = {
         "Designed typed interfaces for application developers",
       ],
       results: [
-        "51 GitHub stars and 18 forks on 28 October 2026",
-        "25+ NIPs implemented and documented",
-        "v11.0.0 published on pub.dev",
-        "NIP-44 v2 passes the official test vectors",
+        "Relay connections, signing and typed subscription streams",
+        "NIP-44 v2 encryption checked against the official test vectors",
+        "Authentication, zaps, media and identity tooling included",
+        "Typed results instead of unpredictable exceptions",
       ],
       stack: ["Dart", "Nostr", "WebSockets", "Cryptography", "Protocol design"],
       link: "https://pub.dev/packages/nostr",
-      signal: "51 GitHub stars / 25+ NIPs",
+      signal: "Nostr protocol library for Dart & Flutter",
       featured: true,
       order: 6,
       role: "Creator and maintainer",
-      period: "Ongoing",
       status: "Published",
       services: ["integrations-infrastructure", "existing-product-development"],
       architecture: ["Flutter app", "Typed SDK", "Relay pool", "Nostr relays"],
       media: [
         {
           src: "/work/dart-nostr.webp",
-          alt: "pub.dev page for the nostr package showing version 11.0.0 and protocol capabilities",
-          caption: "dart_nostr on pub.dev, October 2026.",
+          alt: "pub.dev package page for the nostr Dart package",
+          caption: "dart_nostr on pub.dev.",
           width: 1440,
           height: 950,
         },
@@ -659,11 +674,28 @@ const siteConfig = {
           ],
         },
         {
-          title: "Adoption",
+          title: "Built to be depended on",
           body: [
-            "The package is public on pub.dev (v11.0.0) and GitHub. On 28 October 2026 GitHub showed 51 stars and 18 forks; the README documents 25+ NIPs and the public package page describes the protocol surface.",
-            "It is maintained as an open-source package with a documented API, not a product-specific internal library.",
+            "The package is public on pub.dev and GitHub with a documented API, maintained as open-source infrastructure rather than a product-specific internal library.",
+            "Teams building on Nostr get relays, signing, encryption and reconnection handled in one tested place instead of rebuilt per app.",
           ],
+        },
+      ],
+      references: [
+        {
+          label: "GitHub source",
+          href: "https://github.com/anasfik/nostr",
+          description: "Public source, issues, and the documented API for the Dart Nostr package.",
+        },
+        {
+          label: "pub.dev package",
+          href: "https://pub.dev/packages/nostr",
+          description: "Install the package in a Dart or Flutter project and browse its examples.",
+        },
+        {
+          label: "Documentation",
+          href: "https://nostr.gwhyyy.com/docs/",
+          description: "Guides and API reference for building Nostr clients with the package.",
         },
       ],
     },
@@ -809,23 +841,23 @@ const siteConfig = {
   process: [
     {
       step: "01",
-      title: "Discuss",
-      description: "Understand the problem, the constraints, and what a useful outcome looks like.",
+      title: "Talk it through",
+      description: "A short conversation about the problem, the constraints, and what done looks like. If I’m not the right fit, I’ll say so early.",
     },
     {
       step: "02",
-      title: "Scope",
-      description: "Agree on deliverables, milestones, and a written proposal. Every project is quoted individually.",
+      title: "Get a written scope",
+      description: "Deliverables, milestones, and a fixed quote agreed in writing before work starts, so there are no surprises later.",
     },
     {
       step: "03",
-      title: "Build",
-      description: "Implement in small increments with testing, clear communication, and working software along the way.",
+      title: "Watch it take shape",
+      description: "Small increments you can try as they land, with testing and honest progress. Problems surface early, while there is still time to fix them.",
     },
     {
       step: "04",
-      title: "Deliver",
-      description: "Hand over the running system, documentation, and a clear path to operate or continue it.",
+      title: "Receive a running system",
+      description: "Working software, documentation, and a clear handover, so your team can operate and extend it without me.",
     },
   ],
   experience: [
@@ -853,13 +885,12 @@ const siteConfig = {
     },
   ],
   problems: [
-    "I need to connect several APIs to my product.",
-    "We want to add an AI feature to our SaaS.",
-    "Our Flutter application needs improvements.",
-    "We need an internal dashboard.",
-    "An existing integration keeps failing.",
-    "We need someone to build a developer SDK.",
-    "We have an unfinished software product.",
+    "We have users waiting on features that keep slipping.",
+    "Our integration works in demos and breaks with real customer data.",
+    "We want AI in the product, but we do not know where it will actually help.",
+    "Our app works, but every change feels risky.",
+    "Other developers need an SDK or API they can trust, with documentation that matches.",
+    "The product is half-built and the roadmap is stuck.",
   ],
   faq: [
     {
@@ -885,7 +916,7 @@ const siteConfig = {
     {
       question: "How do you quote projects?",
       answer:
-        "Every project is scoped individually. After reviewing your requirements, I will discuss the approach, deliverables, and proposal with you.",
+        "Every project is quoted individually. After a short review I send a written scope with deliverables, milestones, and a fixed price. You approve it before work starts. The price is fixed, with no hourly billing.",
     },
     {
       question: "What happens after I submit an inquiry?",
@@ -896,6 +927,21 @@ const siteConfig = {
       question: "Do you provide maintenance?",
       answer:
         "Yes, when it is part of the agreed scope. That can include bug fixes, dependency updates, monitoring, or continued feature work after delivery.",
+    },
+    {
+      question: "How quickly can you start?",
+      answer:
+        "It depends on current commitments. Send a short description of the problem and I will tell you honestly when I could start. If I cannot help, I will say so instead of leaving you waiting.",
+    },
+    {
+      question: "What do you need from me to get started?",
+      answer:
+        "A plain description of the problem and what done looks like. Screenshots, access to a repository, or a half-built product help. Perfect requirements are not required.",
+    },
+    {
+      question: "Who will I actually work with?",
+      answer:
+        "Me, directly. No account managers and no handoff to a junior team. The person you scope the work with is the person who builds it.",
     },
   ],
   serviceOptions: [
@@ -928,7 +974,7 @@ const siteConfig = {
       eyebrow: "Independent software engineer & product builder / Casablanca, working worldwide",
       title: "AI-supercharged engineer who actually ships.",
       subline:
-        "Quality work, built efficiently and shipped fast.",
+        "SaaS products, mobile apps, API integrations, SDKs and AI features, built and shipped end to end by one accountable engineer.",
       ctaPrimary: "Reach out",
       ctaSecondary: "Explore my work",
       proofLabel: "Shipped and operated by me",
@@ -939,8 +985,8 @@ const siteConfig = {
       allLink: "All work",
     },
     services: {
-      heading: "Ready to work with you.",
-      body: "",
+      heading: "One engineer, from first build to handover.",
+      body: "No account managers and no handoffs. You describe the outcome; I scope it, build it, test it, and hand over something your team can run.",
     },
     contact: {
       eyebrow: "Start a conversation",
@@ -997,7 +1043,7 @@ const siteConfig = {
       mediaLabel: "Product views",
     },
     servicesPage: {
-      heading: "Services",
+      heading: "Engineering services",
       body: "Hire one engineer for the whole problem: the integration, the backend, the client, and the handover. Or bring me in for a focused piece.",
       ctaHeading: "Not sure which service fits?",
       ctaBody: "Choose “Other / not sure” in the inquiry form and describe the problem. I will suggest the right scope.",
@@ -1025,7 +1071,7 @@ const siteConfig = {
     },
     workPage: {
       heading: "Work",
-      body: "Products, SDKs, and protocol libraries. Each case study states what was built, what I owned, and what can be verified.",
+      body: "Live products, published SDKs, and team work. Each case study states what was built, who owned it, and where you can verify it.",
     },
     contactPage: {
       heading: "Reach out",
@@ -1033,7 +1079,7 @@ const siteConfig = {
       asideHeading: "What happens next",
       asideSteps: [
         "I read the inquiry and check whether it is a fit.",
-        "I reply by email with questions or a suggested call.",
+        "I reply by email with questions or a suggested call. If I am not the right fit, I will say so and point you somewhere useful.",
         "If we continue, I write a scope and proposal with deliverables and milestones.",
       ],
       emailHeading: "Prefer email?",
@@ -1069,6 +1115,8 @@ const siteConfig = {
     },
     resume: {
       eyebrow: "GWHYYY / Resume",
+      summary:
+        "I take products from first conversation to working, tested software. That includes SaaS and mobile applications, API integrations and SDKs, backend systems, and AI features designed to fail safely. Recent work includes an API intelligence platform served over the web, Android and MCP; an offline Android APK inspection tool with a shared CLI engine; and published Dart and Flutter packages maintained for other developers.",
       sectionExperience: "Experience",
       sectionProjects: "Selected projects",
       sectionCapabilities: "Services",

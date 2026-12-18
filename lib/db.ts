@@ -110,6 +110,11 @@ function initSchema(db: Database.Database) {
       path TEXT NOT NULL,
       referrer TEXT,
       country TEXT,
+      product TEXT NOT NULL DEFAULT 'gwhyyy',
+      environment TEXT NOT NULL DEFAULT 'production',
+      utm_source TEXT,
+      utm_medium TEXT,
+      utm_campaign TEXT,
       created_at TEXT NOT NULL DEFAULT (datetime('now'))
     );
 
@@ -118,6 +123,11 @@ function initSchema(db: Database.Database) {
       name TEXT NOT NULL,
       path TEXT,
       referrer TEXT,
+      product TEXT NOT NULL DEFAULT 'gwhyyy',
+      environment TEXT NOT NULL DEFAULT 'production',
+      utm_source TEXT,
+      utm_medium TEXT,
+      utm_campaign TEXT,
       created_at TEXT NOT NULL DEFAULT (datetime('now'))
     );
 
@@ -182,6 +192,20 @@ function initSchema(db: Database.Database) {
   ];
   for (const [name, type] of prospectMigrations) {
     if (!prospectColumns.has(name)) db.exec(`ALTER TABLE prospects ADD COLUMN ${name} ${type}`);
+  }
+  const analyticsColumns: [string, string][] = [
+    ["product", "TEXT NOT NULL DEFAULT 'gwhyyy'"],
+    ["environment", "TEXT NOT NULL DEFAULT 'production'"],
+    ["utm_source", "TEXT"],
+    ["utm_medium", "TEXT"],
+    ["utm_campaign", "TEXT"],
+  ];
+  for (const table of ["page_views", "events"]) {
+    const existing = new Set((db.prepare(`PRAGMA table_info(${table})`).all() as { name: string }[]).map((column) => column.name));
+    for (const [name, type] of analyticsColumns) {
+      if (!existing.has(name)) db.exec(`ALTER TABLE ${table} ADD COLUMN ${name} ${type}`);
+    }
+    db.exec(`CREATE INDEX IF NOT EXISTS idx_${table}_environment ON ${table}(product, environment, created_at)`);
   }
   db.exec("CREATE UNIQUE INDEX IF NOT EXISTS idx_prospects_unsubscribe ON prospects(unsubscribe_token) WHERE unsubscribe_token IS NOT NULL");
   db.exec("CREATE INDEX IF NOT EXISTS idx_prospects_domain ON prospects(domain)");

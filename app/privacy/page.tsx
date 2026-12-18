@@ -24,7 +24,7 @@ export default function PrivacyPage() {
     <SiteShell>
       <header className="border-b border-line">
         <div className="shell py-10 md:py-14">
-          <p className="label text-muted">Last updated 28 October 2026</p>
+          <p className="label text-muted">Last updated 18 December 2026</p>
           <h1 className="display mt-4 text-[clamp(2.8rem,6vw,4.5rem)] font-semibold">{copy.privacy.heading}</h1>
           <p className="prose-measure mt-5 text-lg leading-8 text-muted">{copy.privacy.body}</p>
         </div>
@@ -60,10 +60,10 @@ export default function PrivacyPage() {
           <section id="analytics" aria-labelledby="analytics-title">
             <h2 id="analytics-title" className="text-2xl font-semibold tracking-[-.04em]">Analytics</h2>
             <p className="mt-4 leading-7 text-muted">
-              The site records first-party page views and non-sensitive events such as CTA clicks, service page views, inquiry starts, and confirmed inquiry writes. These records do not include names, email addresses, company names, or project descriptions.
+              The site records first-party page views and non-sensitive events such as CTA clicks, service page views, inquiry starts, normalized contact-form outcomes (submitted, duplicate retry, validation failure, storage failure), and allowlisted campaign tags when they appear in a URL. These records do not include names, email addresses, company names, project descriptions, form fields, or raw server errors.
             </p>
             <p className="mt-4 leading-7 text-muted">
-              If your browser sends Do Not Track, client-side event tracking is skipped. The public site does not set advertising or analytics cookies. The admin login uses a session cookie and is not part of the public analytics stream.
+              If your browser sends Do Not Track, client-side event tracking is skipped. The public site does not set advertising or analytics cookies; campaign attribution is kept in memory for the tab session only. The admin login uses a session cookie and is not part of the public analytics stream.
             </p>
           </section>
 

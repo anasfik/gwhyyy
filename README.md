@@ -9,6 +9,8 @@ Freelance website for [Mohamed Anas Fikhi](https://github.com/anasfik), an indep
 - NextAuth for protected admin routes
 - Docker and nginx for self-hosted deployment
 
+First-party analytics definitions, privacy, reporting, and alert ownership are documented in [docs/analytics/README.md](docs/analytics/README.md).
+
 ## Routes
 
 - `/` — positioning, four services, selected work, process, FAQ, inquiry CTA

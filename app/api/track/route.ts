@@ -1,6 +1,14 @@
 import crypto from "crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { getDb } from "@/lib/db";
+import {
+  analyticsContextFromRequest,
+  recordEvent,
+  recordPageView,
+  sanitizeAnalyticsPath,
+  sanitizeReferrer,
+} from "@/lib/analytics";
+import { normalizeAttribution } from "@/lib/attribution";
 import { getIp, isRateLimited } from "@/lib/rate-limit";
 
 const eventPattern = /^[a-z0-9_:-]{1,100}$/;
@@ -18,14 +26,16 @@ export async function POST(req: NextRequest) {
   try { raw = await req.json(); } catch { return NextResponse.json({ error: "Invalid JSON" }, { status: 400 }); }
   if (!raw || typeof raw !== "object" || Array.isArray(raw)) return NextResponse.json({ error: "Invalid request" }, { status: 400 });
   const body = raw as Record<string, unknown>;
-  const path = typeof body.path === "string" ? body.path.slice(0, 500) : "";
-  const referrer = typeof body.referrer === "string" ? body.referrer.slice(0, 500) : "";
+  const path = sanitizeAnalyticsPath(body.path);
+  const referrer = sanitizeReferrer(body.referrer);
   const event = typeof body.event === "string" ? body.event : "";
-  if (!path.startsWith("/") || path.startsWith("/dashboard") || path.startsWith("/api") || path.startsWith("/login")) return new NextResponse(null, { status: 204 });
+  if (!path || path.startsWith("/dashboard") || path.startsWith("/api") || path.startsWith("/login")) return new NextResponse(null, { status: 204 });
+  const context = analyticsContextFromRequest(req);
+  const utm = normalizeAttribution(body.utm);
 
   try {
-    if (event && eventPattern.test(event)) db.prepare("INSERT INTO events (name, path, referrer) VALUES (?, ?, ?)").run(event, path, referrer);
-    else if (!event) db.prepare("INSERT INTO page_views (path, referrer) VALUES (?, ?)").run(path, referrer);
+    if (event && eventPattern.test(event)) recordEvent(db, context, { name: event, path, referrer, utm });
+    else if (!event) recordPageView(db, context, { path, referrer, utm });
     return new NextResponse(null, { status: 204 });
   } catch (error) {
     console.error("Analytics write failed:", error);

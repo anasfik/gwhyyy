@@ -74,6 +74,7 @@ export default function HomePage() {
         <div className="shell">
           <div className="max-w-3xl">
             <h2 id="services-title" className="display text-4xl font-semibold md:text-6xl">{copy.services.heading}</h2>
+            {copy.services.body && <p className="mt-5 max-w-2xl leading-8 text-muted">{copy.services.body}</p>}
           </div>
           <div className="mt-12 grid gap-x-8 md:grid-cols-2">
             {capabilities.map((service, index) => (

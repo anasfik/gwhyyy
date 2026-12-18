@@ -3,6 +3,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { getDb } from "@/lib/db";
 import { getIp, isRateLimited } from "@/lib/rate-limit";
 import { getSiteContent } from "@/lib/site-content";
+import { analyticsContextFromRequest, recordContactOutcome, type ContactOutcome } from "@/lib/analytics";
 
 type EmailStatus = "sent" | "failed" | "not_configured" | "pending";
 
@@ -101,14 +102,28 @@ export async function POST(req: NextRequest) {
   if (isRateLimited(db, `contact:${crypto.createHash("sha256").update(ip).digest("hex")}`)) {
     return NextResponse.json({ error: "Too many requests" }, { status: 429, headers: { "Retry-After": "3600" } });
   }
+  const analytics = analyticsContextFromRequest(req);
+  const outcome = (value: ContactOutcome, source = "") => {
+    try {
+      recordContactOutcome(db, analytics, value, source);
+    } catch (error) {
+      console.error("Inquiry outcome tracking failed:", error);
+    }
+  };
+  const invalid = (message: string) => {
+    outcome("validation");
+    return NextResponse.json({ error: message }, { status: 400 });
+  };
 
   let raw: unknown;
   try {
     raw = await req.json();
   } catch {
+    outcome("bad_request");
     return NextResponse.json({ error: "Invalid JSON" }, { status: 400 });
   }
   if (!raw || typeof raw !== "object" || Array.isArray(raw)) {
+    outcome("bad_request");
     return NextResponse.json({ error: "Invalid request" }, { status: 400 });
   }
   const body = raw as Record<string, unknown>;
@@ -139,23 +154,24 @@ export async function POST(req: NextRequest) {
   };
 
   if (!lead.name || !lead.email || !lead.description || !lead.serviceLabel || !stages.has(stage)) {
-    return NextResponse.json({ error: "Missing or invalid required fields" }, { status: 400 });
+    return invalid("Missing or invalid required fields");
   }
   if (lead.description.length < 20) {
-    return NextResponse.json({ error: "Project description is too short" }, { status: 400 });
+    return invalid("Project description is too short");
   }
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(lead.email)) {
-    return NextResponse.json({ error: "Invalid email" }, { status: 400 });
+    return invalid("Invalid email");
   }
   if (!isHttpUrl(lead.companyWebsite)) {
-    return NextResponse.json({ error: "Invalid website" }, { status: 400 });
+    return invalid("Invalid website");
   }
   if (lead.contactMethod && !contactMethods.has(lead.contactMethod)) {
-    return NextResponse.json({ error: "Invalid contact method" }, { status: 400 });
+    return invalid("Invalid contact method");
   }
 
   const existing = db.prepare("SELECT id, email_status FROM contacts WHERE submission_id = ?").get(lead.submissionId) as { id: number; email_status: string | null } | undefined;
   if (existing) {
+    outcome("duplicate");
     return NextResponse.json({ ok: true, id: existing.id, duplicate: true, notified: existing.email_status === "sent" }, { status: 200 });
   }
 
@@ -184,6 +200,7 @@ export async function POST(req: NextRequest) {
     insertedId = Number(result.lastInsertRowid);
   } catch (error) {
     console.error("Inquiry insert failed:", error);
+    outcome("persistence");
     return NextResponse.json({ error: "Internal error" }, { status: 500 });
   }
 
@@ -193,10 +210,10 @@ export async function POST(req: NextRequest) {
   }
   try {
     db.prepare("UPDATE contacts SET email_status = ?, notified_at = CASE WHEN ? = 'sent' THEN datetime('now') ELSE notified_at END WHERE id = ?").run(delivery.status, delivery.status, insertedId);
-    db.prepare("INSERT INTO events (name, path, referrer) VALUES ('inquiry_submitted', '/contact', ?)").run(lead.source ? `/work/${lead.source}` : "");
   } catch (error) {
     console.error("Inquiry post-write bookkeeping failed:", error);
   }
+  outcome("submitted", lead.source ? `/work/${lead.source}` : "");
 
   return NextResponse.json({ ok: true, id: insertedId, notified: delivery.status === "sent" }, { status: 201 });
 }

@@ -16,7 +16,7 @@ export function generateMetadata(): Metadata {
 }
 
 export default function ResumePage() {
-  const { personal, links, capabilities, stackGroups, experience, copy } = getSiteContent();
+  const { personal, links, seo, availability, capabilities, stackGroups, experience, copy } = getSiteContent();
   const projects = getProjects(getSiteContent());
 
   return (
@@ -30,40 +30,57 @@ export default function ResumePage() {
         <p className="label text-forest">{copy.resume.eyebrow}</p>
         <h1 className="mt-4 text-4xl font-semibold tracking-[-.055em] md:text-6xl">{personal.name}</h1>
         <p className="mt-3 text-xl">{personal.title}</p>
-        <p className="mt-5 max-w-3xl leading-7 text-muted">{personal.bio}</p>
+        <p className="mt-6 max-w-3xl text-lg leading-8">{copy.resume.summary}</p>
+        <p className="mt-4 max-w-3xl leading-7 text-muted">{personal.bio}</p>
         <address className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm not-italic">
           <span>{personal.location}</span>
+          <span>{personal.workMode}</span>
           <a href={links.email} className="underline underline-offset-2">{personal.email}</a>
+          <a href={`tel:${personal.phone}`} className="underline underline-offset-2">{personal.phone}</a>
+          <a href={seo.url} className="underline underline-offset-2">{seo.url.replace("https://", "")}</a>
           <a href={links.github} className="underline underline-offset-2">GitHub</a>
           <a href={links.linkedin} className="underline underline-offset-2">LinkedIn</a>
-          <span>{personal.workMode}</span>
         </address>
       </header>
 
-      <ResumeSection title={copy.resume.sectionExperience}>
-        {experience.map((item) => (
-          <article key={item.id} className="mb-8 break-inside-avoid">
-            <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <h3 className="text-xl font-semibold">{item.role}, {item.company}</h3>
-              <p className="font-mono text-xs text-muted">{item.period} / {item.type}</p>
-            </div>
-            <p className="mt-3 leading-7 text-muted">{item.scope}</p>
-            <p className="mt-2 text-sm">{item.stack.join(" · ")}</p>
-          </article>
-        ))}
+      <ResumeSection title={copy.resume.sectionStack}>
+        <div className="grid gap-4 sm:grid-cols-2">
+          {stackGroups.map((group) => (
+            <p key={group.label} className="text-sm leading-6">
+              <strong>{group.label}:</strong> {group.items.join(", ")}
+            </p>
+          ))}
+        </div>
       </ResumeSection>
 
       <ResumeSection title={copy.resume.sectionProjects}>
         {projects.map((project) => (
-          <article key={project.slug} className="mb-6 break-inside-avoid">
+          <article key={project.slug} className="mb-7 break-inside-avoid">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
               <h3 className="text-lg font-semibold">
                 <Link href={`/work/${project.slug}`} className="underline underline-offset-4">{project.name}</Link>
               </h3>
               <p className="text-sm text-forest">{project.signal}</p>
             </div>
+            <p className="mt-1 text-sm text-muted">{project.role}</p>
             <p className="mt-2 leading-6 text-muted">{project.summary}</p>
             <p className="mt-2 text-sm">{project.stack.join(" · ")}</p>
+          </article>
+        ))}
+      </ResumeSection>
+
+      <ResumeSection title={copy.resume.sectionExperience}>
+        {experience.map((item) => (
+          <article key={item.id} className="mb-8 break-inside-avoid">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <h3 className="text-xl font-semibold">
+                {item.role},{" "}
+                <a href={item.link} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">{item.company}</a>
+              </h3>
+              <p className="font-mono text-xs text-muted">{item.period} / {item.type}</p>
+            </div>
+            <p className="mt-3 leading-7 text-muted">{item.scope}</p>
+            <p className="mt-2 text-sm">{item.stack.join(" · ")}</p>
           </article>
         ))}
       </ResumeSection>
@@ -80,19 +97,15 @@ export default function ResumePage() {
         </div>
       </ResumeSection>
 
-      <ResumeSection title={copy.resume.sectionStack}>
-        <div className="grid gap-4 sm:grid-cols-2">
-          {stackGroups.map((group) => (
-            <p key={group.label} className="text-sm">
-              <strong>{group.label}:</strong> {group.items.join(", ")}
-            </p>
-          ))}
+      <footer className="mt-8 border-t border-line pt-5">
+        <p className="max-w-3xl text-sm leading-6 text-muted">{availability.label}. {availability.engagement}</p>
+        <div className="mt-4 flex flex-wrap justify-between gap-3 text-xs text-muted">
+          <span>{personal.name} / {personal.handle}</span>
+          <span className="flex gap-4">
+            <a href={`mailto:${personal.email}`} className="underline underline-offset-2 hover:text-ink">{personal.email}</a>
+            <Link href="/contact" className="no-print underline underline-offset-2 hover:text-ink">{copy.nav.primaryCta}</Link>
+          </span>
         </div>
-      </ResumeSection>
-
-      <footer className="mt-8 flex flex-wrap justify-between gap-3 border-t border-line pt-5 text-xs text-muted">
-        <span>{personal.name} / {personal.handle}</span>
-        <Link href="/contact" className="no-print underline underline-offset-2 hover:text-ink">{copy.nav.primaryCta}</Link>
       </footer>
     </main>
   );

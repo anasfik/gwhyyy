@@ -1,0 +1,50 @@
+[
+  {
+    "event_id": "synthetic_evt_capture_0001",
+    "event_name": "payment_captured",
+    "occurred_at": "2026-01-15T10:00:00Z",
+    "idempotency_key": "synthetic_idem_capture_0001",
+    "product": "gwhyyy",
+    "environment": "test",
+    "currency": "USD",
+    "gross_minor": 4900,
+    "fee_minor": 172,
+    "refund_minor": 0,
+    "net_minor": 4728,
+    "payment_id": "syn_pay_0001",
+    "original_event_id": null,
+    "payment_status": "captured"
+  },
+  {
+    "event_id": "synthetic_evt_refund_0002",
+    "event_name": "payment_refunded",
+    "occurred_at": "2026-01-16T12:30:00Z",
+    "idempotency_key": "synthetic_idem_refund_0002",
+    "product": "gwhyyy",
+    "environment": "test",
+    "currency": "USD",
+    "gross_minor": 0,
+    "fee_minor": 0,
+    "refund_minor": 4900,
+    "net_minor": -4900,
+    "payment_id": "syn_pay_0001",
+    "original_event_id": "synthetic_evt_capture_0001",
+    "payment_status": "refunded"
+  },
+  {
+    "event_id": "synthetic_evt_failed_0003",
+    "event_name": "payment_failed",
+    "occurred_at": "2026-01-17T09:15:00Z",
+    "idempotency_key": "synthetic_idem_failed_0003",
+    "product": "gwhyyy",
+    "environment": "test",
+    "currency": "EUR",
+    "gross_minor": 0,
+    "fee_minor": 0,
+    "refund_minor": 0,
+    "net_minor": 0,
+    "payment_id": "syn_pay_0003",
+    "original_event_id": null,
+    "payment_status": "failed"
+  }
+]
