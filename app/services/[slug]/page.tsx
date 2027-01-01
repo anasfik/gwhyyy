@@ -53,6 +53,14 @@ const SERVICE_SEO: Record<string, { title: string; h1: string; intro: string; in
     "inputs": "Work type, access, deadlines and communication expectations.",
     "output": "Written scope, deliverables and capacity agreement.",
     "done": "Pilot meets acceptance criteria and handover is complete."
+  },
+  "freedom-tech": {
+    title: "Nostr, Marmot, Lightning & Bitcoin Integration Services",
+    h1: "Build on open protocols.",
+    intro: "Start with one protocol integration or compatibility requirement.",
+    inputs: "Target protocols and versions, supported platforms, authorized sandbox and acceptance tests.",
+    output: "Scoped implementation, reproducible compatibility tests and handover with known limitations.",
+    done: "Agreed test vectors and integration flows pass; signing, payment and permission boundaries are documented."
   }
 };
 
