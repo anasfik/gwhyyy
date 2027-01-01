@@ -29,3 +29,6 @@ First report: SDK/MCP coverage for a narrowly defined API sample. Define sample 
 
 ## Definition of done for any public asset
 Runnable from clean checkout; tests passing; demo clearly marked; README understandable to buyer and engineer; verified evidence; no private data; source and license clear; links work; service CTA; release tagged; distribution and measurement plan. Do not spend more than a small timeboxed pilot before testing buyer interest. If there are no meaningful conversations after targeted distribution, improve offer or pause.
+
+## Freedom Tech specialization
+Reuse Dart Nostr, Flutter Nostr, relay management, BOLT 12/BIP 353, NostrMind and Reqistry. Additional gated projects: Dart Nostr MCP, Marmot Interoperability Lab, ContextVM Dart SDK, Lightning Integration Lab and Nostr Ecosystem Intelligence. See [FREEDOM-TECH.md](FREEDOM-TECH.md) for scope and boundaries; [opportunity research](FREEDOM-TECH-OPPORTUNITIES.md) for demand hypotheses. Check upstream libraries, protocol versions and sponsorship before building. No actual releases are implied.
