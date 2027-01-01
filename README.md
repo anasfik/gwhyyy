@@ -1,6 +1,6 @@
 # gwhyyy.com
 
-Freelance website for [Mohamed Anas Fikhi](https://github.com/anasfik), an independent software engineer and product builder based in Casablanca, Morocco.
+Business solutions and commercial intake website for [Mohamed Anas Fikhi](https://github.com/anasfik), an independent product & AI execution partner based in Morocco, working worldwide.
 
 ## Stack
 
@@ -13,10 +13,10 @@ First-party analytics definitions, privacy, reporting, and alert ownership are d
 
 ## Routes
 
-- `/` — positioning, four services, selected work, process, FAQ, inquiry CTA
-- `/services` and `/services/[slug]` — four service categories
+- `/` — positioning, six services, selected work, process, FAQ, inquiry CTA
+- `/services` and `/services/[slug]` — six service categories
 - `/work` and `/work/[slug]` — five case studies
-- `/about`, `/contact`, `/resume`, `/privacy`
+- `/partners`, `/about`, `/contact`, `/resume`, `/privacy`
 - `/privacy/sandouk` — separate app policy
 - `/llms.txt`, `/llms.md`, `/profile.json` — machine-readable profile
 - `/dashboard` — authenticated lead inbox and content editor
@@ -27,7 +27,7 @@ Legacy `/projects/*` and `/hire` links redirect permanently.
 
 `config/site.ts` is the typed default content: identity, four services, five projects, experience, metrics with sources, FAQ, form options, SEO, and machine-readable profiles.
 
-At runtime the dashboard-edited SQLite document wins. A `schemaVersion` mismatch archives the old document in `site_content_revisions` and installs the current defaults.
+At runtime the dashboard-edited SQLite document wins. Schema version 5 migrates v4 positioning and services while retaining the dashboard-managed project, experience, metrics, contact and media data. Back up and test a production database copy before deploying; older version handling follows the existing fallback.
 
 ## Development
 
@@ -62,3 +62,7 @@ Docker Compose exposes nginx on port `8080`; production TLS can terminate at an 
 ## Documentation
 
 Rebuild audit and decisions: `docs/rebuild/`.
+
+## GWHYYY business operating system
+
+Start at [docs/business/README.md](docs/business/README.md) for the offer catalog, acquisition and market radar, product specs, delivery playbook, CV and profile drafts, and the 90-day execution backlog. This is a public repository: keep private commercial records, credentials, customer data and contracts elsewhere.
