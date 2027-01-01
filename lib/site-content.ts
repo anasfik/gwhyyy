@@ -49,7 +49,21 @@ export function getSiteContentRecord(): SiteContentRecord {
   }
   if (!isObject(stored) || stored.schemaVersion !== defaultSiteContent.schemaVersion) {
     db.prepare("INSERT INTO site_content_revisions (version, document) VALUES (?, ?)").run(row.version, row.document);
-    db.prepare("UPDATE site_content SET document = ?, version = version + 1, updated_at = datetime('now') WHERE id = 1").run(JSON.stringify(defaultSiteContent));
+    // Version 5 updates positioning while preserving dashboard-managed evidence.
+    const previous = isObject(stored) && stored.schemaVersion === 4
+      ? withDefaults(stored, defaultSiteContent) as SiteConfig : null;
+    const next = previous ? {
+      ...previous,
+      schemaVersion: defaultSiteContent.schemaVersion,
+      seo: { ...previous.seo, title: defaultSiteContent.seo.title, description: defaultSiteContent.seo.description, keywords: defaultSiteContent.seo.keywords },
+      personal: { ...previous.personal, title: defaultSiteContent.personal.title, headline: defaultSiteContent.personal.headline, summary: defaultSiteContent.personal.summary, bio: defaultSiteContent.personal.bio },
+      availability: { ...previous.availability, engagement: defaultSiteContent.availability.engagement },
+      capabilities: defaultSiteContent.capabilities,
+      serviceOptions: defaultSiteContent.serviceOptions,
+      problems: defaultSiteContent.problems,
+      copy: { ...previous.copy, brand: defaultSiteContent.copy.brand, nav: defaultSiteContent.copy.nav, hero: defaultSiteContent.copy.hero, services: defaultSiteContent.copy.services, servicesPage: defaultSiteContent.copy.servicesPage, about: defaultSiteContent.copy.about, contact: defaultSiteContent.copy.contact, footer: defaultSiteContent.copy.footer, structured: defaultSiteContent.copy.structured, social: defaultSiteContent.copy.social },
+    } : defaultSiteContent;
+    db.prepare("UPDATE site_content SET document = ?, version = version + 1, updated_at = datetime('now') WHERE id = 1").run(JSON.stringify(next));
     return rowToRecord(db.prepare("SELECT document, version, updated_at FROM site_content WHERE id = 1").get() as ContentRow);
   }
 
