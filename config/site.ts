@@ -56,7 +56,7 @@ export type Metric = {
 };
 
 const siteConfig = {
-  schemaVersion: 5,
+  schemaVersion: 6,
   seo: {
     url: "https://gwhyyy.com",
     title: "GWHYYY — Independent Product & AI Execution Partner",
@@ -861,6 +861,37 @@ const siteConfig = {
         "rollee-connect",
         "flutterguard"
       ]
+    },
+    {
+      "slug": "freedom-tech",
+      "title": "Nostr, Lightning & Freedom Tech",
+      "summary": "Build on open protocols: decentralized applications, mobile SDKs, interoperable messaging and payment integrations.",
+      "detail": [
+        "I help founders, protocol teams, wallet providers and agencies implement Nostr, Lightning, Bitcoin and agent-facing integrations. My existing work includes Dart Nostr, Flutter Nostr, relay management, BOLT 12 and BIP 353 tooling. Marmot/MLS integration and wallet work are scoped against actual requirements and upstream libraries, not represented as already delivered.",
+        "Focused NIP implementation from $250, Nostr or NWC integration from $500, Lightning integration from $750 and Marmot integration from $1,500. Every engagement is quoted individually. Test networks and explicit permissions are used for payment-related work; I do not offer custody or cryptographic certification."
+      ],
+      "outcomes": [
+        "Nostr clients, NIPs, SDKs and relay tooling",
+        "Marmot/MLS integration and interoperability tests",
+        "Lightning, NWC, BOLT 12 and Bitcoin application integration",
+        "Decentralized AI, MCP and protocol maintenance"
+      ],
+      "examples": [
+        "Deliver a missing Dart or Flutter integration for an open protocol",
+        "Test interoperability between messaging clients",
+        "Integrate a sandbox Lightning payment flow with explicit authorization",
+        "Build a read-only Nostr or MCP discovery tool"
+      ],
+      "fit": [
+        "You build a wallet, decentralized application, protocol library or freedom-tech product.",
+        "You need specific protocol implementation, integration or testing capacity."
+      ],
+      "relatedProjects": [
+        "dart-nostr",
+        "gathr",
+        "reqistry",
+        "dart-openai"
+      ]
     }
   ] satisfies Service[],
   stackGroups: [
@@ -1010,6 +1041,7 @@ const siteConfig = {
       "slug": "delivery-partner",
       "label": "On-demand execution partner"
     },
+    { "slug": "freedom-tech", "label": "Nostr, Lightning & Freedom Tech" },
     {
       "slug": "other",
       "label": "Other / not sure"
