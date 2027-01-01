@@ -16,6 +16,9 @@ Brand: GWHYYY. Position: Independent Product & AI Execution Partner. Promise: Br
 
 This is a public repository. Never put leads, private account records, contract details, customer source, credentials, pricing negotiation history, confidential internal data, or actual financial records here. Use a separate private workspace/repository for business records and the acquisition engine. Do not publish employers' work without consent.
 
+## Conversation archive
+- [2027-01-01 — GWHYYY business transformation conversation](conversations/2027-01-01-gwhyyy-transformation.md): detailed chronological discussion, strategic rationale, original requests, implementation outcomes and continuation handoff.
+
 ## Daily rules
 1. Seek commercially meaningful demand before building. Begin with observable problems, budget signals and an accessible decision maker.
 2. Prefer existing proof and paid pilots. No large speculative custom implementation.
