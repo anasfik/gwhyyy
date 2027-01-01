@@ -7,37 +7,53 @@ import { getProjects, getSiteContent } from "@/lib/site-content";
 
 const SERVICE_SEO: Record<string, { title: string; h1: string; intro: string; inputs: string; output: string; done: string }> = {
   "product-engineering": {
-    title: "Flutter App and SaaS Product Development",
-    h1: "Flutter and web product development",
-    intro: "Start with one releasable flow, not a full product plan.",
-    inputs: "Requirements, prototype, or the current product and its biggest gap.",
-    output: "A scoped first release with acceptance checks, dependencies, and a delivery sequence.",
-    done: "The flow works in staging, the checks pass, and the handover is documented.",
+    "title": "Idea to Product | Web, Mobile & Internal Tools",
+    "h1": "Turn your idea into a working product",
+    "intro": "Start with one customer journey.",
+    "inputs": "Problem, users, existing prototype and constraints.",
+    "output": "Scoped first release and acceptance checks.",
+    "done": "The agreed journey works in staging and handover is documented."
   },
   "integrations-infrastructure": {
-    title: "API Integration and Flutter SDK Development",
-    h1: "API integrations and Flutter SDKs",
-    intro: "Start with one integration or SDK surface that is blocking the product.",
-    inputs: "API documentation, current stack, and the exact flow that must work.",
-    output: "One integration covering authentication, data mapping, failure handling, tests, and docs.",
-    done: "The end-to-end flow passes, retries are safe, and the integration can be maintained without me.",
+    "title": "API, MCP & SDK Integration Services",
+    "h1": "Connect your product to more customers and tools",
+    "intro": "Start with one integration.",
+    "inputs": "API docs, authorized test access and target workflow.",
+    "output": "Authenticated integration, tests and usage documentation.",
+    "done": "The agreed workflow and failure cases pass."
   },
   "ai-engineering": {
-    title: "AI Integration for Existing Apps",
-    h1: "Add AI features to an existing product",
-    intro: "Start with one workflow and representative examples, not a platform rewrite.",
-    inputs: "One workflow, sample inputs and outputs, and the decisions that must stay human.",
-    output: "A working feature with an evaluation set, human approval where needed, and a failure path.",
-    done: "Output quality clears the agreed threshold and failures degrade safely.",
+    "title": "Business Automation & AI Implementation",
+    "h1": "Automate repetitive business work",
+    "intro": "Start with one measurable workflow.",
+    "inputs": "Current steps, sample inputs and decisions that stay human.",
+    "output": "Working automation, validation, logs and approval points.",
+    "done": "Agreed representative examples pass and exceptions are handled."
   },
   "existing-product-development": {
-    title: "Flutter App Maintenance and Bug Fixes",
-    h1: "Fix and extend an existing Flutter app",
-    intro: "Start with the symptom and a reproducible case, not a rewrite.",
-    inputs: "Symptoms, affected release, reproduction steps, and any crash or store reports.",
-    output: "A diagnosis and the smallest fix that addresses the cause, with a regression test.",
-    done: "The reproduction passes, related flows still work, and the release note is clear.",
+    "title": "AI App Rescue, Flutter Fixes & Launch Support",
+    "h1": "Fix and launch your unfinished application",
+    "intro": "Start with evidence, not a rewrite.",
+    "inputs": "Symptoms, authorized code or test build and desired outcome.",
+    "output": "Prioritized diagnosis and separately scoped remediation.",
+    "done": "Agreed fixes pass reproduction and regression checks."
   },
+  "business-intelligence": {
+    "title": "Business Research & Market Intelligence",
+    "h1": "Make decisions with verified information",
+    "intro": "Start with one decision or research question.",
+    "inputs": "Question, geography, market, source constraints and desired format.",
+    "output": "Dated, sourced report or structured dataset.",
+    "done": "Agreed coverage is documented; uncertainty is explicit."
+  },
+  "delivery-partner": {
+    "title": "White-label Agency & Founder Delivery Partner",
+    "h1": "Add dependable execution capacity",
+    "intro": "Start with a bounded pilot or backlog.",
+    "inputs": "Work type, access, deadlines and communication expectations.",
+    "output": "Written scope, deliverables and capacity agreement.",
+    "done": "Pilot meets acceptance criteria and handover is complete."
+  }
 };
 
 export const revalidate = 300;
