@@ -29,3 +29,6 @@ Export and review as a clean PDF with accessible text, two pages; share this wit
 
 ## Website additions backlog
 /partners (implemented); /tools when at least one public tool works; /insights when first report is verified; variant CV and capabilities downloads after final verification. Keep legacy redirects, canonical links, structured data, privacy, analytics and accessibility. Validate contact flow and budget capture before changing database fields. Add optional budget as a non-blocking intake field with compatible DB migration; never log descriptions or emails to analytics.
+
+## Freedom Tech identity
+Add a specialized Nostr / Marmot / Lightning / Bitcoin / decentralized AI entry point without replacing the existing independent execution partner positioning. Include verified public Dart Nostr, Flutter Nostr, relay tooling, BOLT 12, BIP 353 and decentralized product contributions in the commercial capabilities brochure and relevant CV tailoring. Do not claim completed Marmot or Lightning payment products where only proposed services exist. Link to canonical /services/freedom-tech (short route /freedom-tech). For specialist jobs, emphasize relevant protocol and SDK evidence over broad AI claims.
