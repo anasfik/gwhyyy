@@ -5,8 +5,8 @@ Maintain one factual source of truth for identity, experience, projects and date
 ## Public profiles
 Website hero: Bring me a problem. I'll build the solution.
 Subtitle: I help founders, businesses and agencies build products, automate operations, fix unfinished software and turn information into useful decisions.
-Brand: Independent Product & AI Execution Partner. Keep mobile and SDK specialization prominent. LinkedIn headline suggestion: Independent Product & AI Execution Partner | Flutter & SDK Engineering | Business Automation, API & AI Integrations.
-LinkedIn About draft: I work directly with founders, businesses and agencies on scoped outcomes: working products, automation, integrations, software repair and decision-ready research. My foundation is hands-on software engineering, including Flutter, SDKs, APIs and production delivery. I use AI-assisted execution where it helps, with testing, permissions and clear handover. Selected projects and remote contracts welcome. gwhyyy.com.
+Brand: Independent Product & AI Execution Partner. Keep mobile and SDK specialization prominent. Live LinkedIn headline (verified 2027-01-01): Independent Product & AI Execution Partner | Flutter & SDK Engineering | Business Automation, API & AI Integrations.
+Live LinkedIn About (verified 2027-01-01): I work directly with founders, businesses and agencies on scoped outcomes: working products, automation, integrations, software repair and decision-ready research. My foundation is hands-on software engineering, including Flutter, SDKs, APIs and production delivery. I use AI-assisted execution where it helps, with testing, permissions and clear handover. Selected projects and remote contracts welcome. gwhyyy.com.
 Live GitHub bio for [@anasfik](https://github.com/anasfik): `Independent Product & AI Execution Partner. Flutter and Dart SDKs, AI and API integrations, automation, and software rescue.`
 The existing website field `https://gwhyyy.com/` was preserved. The [profile README](https://github.com/anasfik/anasfik) retains the promise, four entry points and proof. This link row was published and verified after the site release:
 
@@ -14,8 +14,8 @@ The existing website field `https://gwhyyy.com/` was preserved. The [profile REA
 [Services](https://gwhyyy.com/services) · [Partner with GWHYYY](https://gwhyyy.com/partners) · [Engineering résumé](https://gwhyyy.com/resume) · [Freedom Tech](https://gwhyyy.com/services/freedom-tech)
 ```
 
-pub.dev description draft for [gwhyyy.com](https://pub.dev/publishers/gwhyyy.com/packages): `GWHYYY publishes Dart and Flutter SDKs and tools for APIs, AI, and open protocols. For integration work and commercial support, visit https://gwhyyy.com.`
-Pinned repos: inspect the current pins before changing them. Prioritize public proof already linked from the portfolio (Dart OpenAI, FlutterGuard and Reqistry where eligible). Do not replace proven work with undeployed demos or stubs.
+Live pub.dev description (verified 2027-01-01) for [gwhyyy.com](https://pub.dev/publishers/gwhyyy.com/packages): `GWHYYY publishes Dart and Flutter SDKs and tools for APIs, AI, and open protocols. For integration work and commercial support, visit https://gwhyyy.com.`
+Pinned repos (reviewed 2027-01-01, kept): Reqistry, Dart OpenAI, FlutterGuard, Replicate SDK, Flutter Copilot and Dart Nostr. Prioritize public proof already linked from the portfolio; do not replace proven work with undeployed demos or stubs.
 
 ## CV variants (draft content, owner must verify employment history before use)
 ### Mobile & SDK Engineer — ATS one page
