@@ -9,22 +9,25 @@ Status labels: [x] implemented on the branch or in the separate profile reposito
 - [x] Add Freedom Tech service, intake, canonical service metadata and short redirect; document public opportunity list and specialized offers.
 - [x] Verify v4, v5 and v6 upgrades to schema 7 in fixtures and replay the production v5 backup in private staging. Check the two service pillars, Freedom Tech specialty, redirects, sitemap and contact selection.
 - [x] Reconcile newer live content, back up the database, run tests/lint/typecheck/build, rehearse rollback and deploy the approved image.
-- [ ] Verify website links, service CTA, mobile navigation, form submission, email notification, dashboard and analytics.
-- [ ] Fix stale Replicate release status on website; verify all case study metrics and dates.
-- [ ] Update LinkedIn headline/About, GitHub bio/pins, pub.dev publisher description. Do not remove existing proof.
-- [ ] Confirm employment/education facts, produce two ATS one-page PDFs and two-page capabilities PDF.
-- [ ] Confirm the existing private dashboard is the prospect tracker of record. Confirm availability, proposal terms and payment setup.
+- [ ] Verify website links, service CTA, mobile navigation, form submission, email notification, dashboard and analytics with one controlled live inquiry.
+- [x] Correct stale Replicate package status on the website and public CV.
+- [ ] Recheck all case-study metrics and dates.
+- [x] Update the GitHub bio and add live profile links while preserving existing proof.
+- [ ] Update LinkedIn headline/About, GitHub pinned repositories and the pub.dev publisher description through owner accounts.
+- [x] Use the existing public résumé as the factual basis; produce two ATS one-page PDFs and a two-page capabilities PDF.
+- [x] Verify the existing private dashboard locally as the prospect tracker of record.
+- [ ] Confirm proposal terms and payment setup privately; the owner signalled availability with one week's notice and flexible invoicing.
 - [ ] Research 25 qualified opportunities using ACQUISITION.md; approach first 10 with verified evidence.
 
 ### Evidence checkpoint — 2027-01-01
-- **Release ([#56](https://github.com/anasfik/gwhyyy/issues/56)):** The approved release is live at [gwhyyy.com](https://gwhyyy.com). The reconciled candidate passed 72 tests, lint, typecheck and the release build. Private staging replayed the production v5 backup, accepted three synthetic inquiries without duplicates, and kept them during rollback to the previous image. After cutover, the app was healthy; public routes, seven redirects, contact preselection, all three PDFs, sitemap, social metadata and the dashboard access guard passed. The live database reports schema 7 and retains the exact pre-release content archive. Live email delivery was not tested. [PR #55](https://github.com/anasfik/gwhyyy/pull/55) remains draft and unmerged; it is not the deployed source snapshot.
+- **Release ([#56](https://github.com/anasfik/gwhyyy/issues/56)):** The approved release is live at [gwhyyy.com](https://gwhyyy.com). The reconciled candidate passed 72 tests, lint, typecheck and the release build. Private staging replayed the production v5 backup, accepted three synthetic inquiries without duplicates, and kept them during rollback to the previous image. After cutover, the app was healthy; public routes, seven redirects, contact preselection, all three PDFs, sitemap, social metadata and the dashboard access guard passed. The live database reports schema 7 and retains the exact pre-release content archive. Live email delivery was not tested. [PR #55](https://github.com/anasfik/gwhyyy/pull/55) remains draft and unmerged; it now contains the reconciled release source through commit `b8c1165`.
 - **Acquisition ([#58](https://github.com/anasfik/gwhyyy/issues/58)):** Checked two current buyer briefs for unfinished Flutter apps. One was a poor scope/rate fit; the other is worth testing only as a separately funded release assessment, not a commitment to finish the app at the listed budget. Owner confirmed one week's notice; buyer willingness and private contact history are unverified. No qualified approaches sent, pilots accepted, partnerships confirmed or revenue evidenced in this pass. Keep identifying info in the authorized private tracker. Prioritize the paid assessment and verified agency overflow over new tool development.
 
 ### Issue handoff
 
 | Issue | Verified status | Next action or gate |
 | --- | --- | --- |
-| [#56 Release](https://github.com/anasfik/gwhyyy/issues/56) | Production verified after the image switch. Kept the Flutter and AI pillars and legacy redirects; added the Freedom Tech specialty and partner page. | Verify production delivery with a controlled inquiry after confirming the receiving mailbox. Reconcile the private release source with the draft PR before using that PR as a deployment source. |
+| [#56 Release](https://github.com/anasfik/gwhyyy/issues/56) | Production verified after the image switch. Kept the Flutter and AI pillars and legacy redirects; added the Freedom Tech specialty and partner page. Reconciled release source is pushed to draft PR #55 at `b8c1165`. | Verify production delivery with a controlled inquiry after confirming the receiving mailbox. Review and merge the draft PR when ready. |
 | [#57 Public identity](https://github.com/anasfik/gwhyyy/issues/57) | Live résumé, two CVs and capabilities PDF verified. The [GitHub bio](https://github.com/anasfik) and [profile link row](https://github.com/anasfik/anasfik/commit/7694f325089e6a5906e6d67a6cd401402823469d) are live. | Check pins, LinkedIn and pub.dev through the owner accounts using [IDENTITY.md](IDENTITY.md). |
 | [#58 Acquisition](https://github.com/anasfik/gwhyyy/issues/58) | Existing `/dashboard/prospects` verified locally: anonymous API denied, signed-in dashboard created a synthetic row and preserved its source after reload. Owner confirmed availability with one week's notice; confirm the actual start date per scope. No qualified outreach sent. | Confirm owner access, check private history for duplicates and opt-outs, and prepare the first buyer-specific approach. |
 | [#59 Production Rescue](https://github.com/anasfik/gwhyyy/issues/59) | Tool deferred. [Bounded paid assessment](DELIVERY.md) is ready for review. | Validate the manual assessment with a paying buyer before building an additional tool. |
