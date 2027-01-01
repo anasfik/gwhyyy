@@ -13,8 +13,8 @@ First-party analytics definitions, privacy, reporting, and alert ownership are d
 
 ## Routes
 
-- `/` — positioning, six services, selected work, process, FAQ, inquiry CTA
-- `/services` and `/services/[slug]` — six service categories
+- `/` — positioning, seven services, selected work, process, FAQ, inquiry CTA
+- `/services` and `/services/[slug]` — seven service categories
 - `/work` and `/work/[slug]` — five case studies
 - `/partners`, `/about`, `/contact`, `/resume`, `/privacy`
 - `/privacy/sandouk` — separate app policy
@@ -27,7 +27,7 @@ Legacy `/projects/*` and `/hire` links redirect permanently.
 
 `config/site.ts` is the typed default content: identity, four services, five projects, experience, metrics with sources, FAQ, form options, SEO, and machine-readable profiles.
 
-At runtime the dashboard-edited SQLite document wins. Schema version 5 migrates v4 positioning and services while retaining the dashboard-managed project, experience, metrics, contact and media data. Back up and test a production database copy before deploying; older version handling follows the existing fallback.
+At runtime the dashboard-edited SQLite document wins. Schema version 6 migrates v4 positioning and services while retaining dashboard-managed evidence; from v5 it adds Freedom Tech without replacing existing content. Back up and test a production database copy before deploying; older version handling follows the existing fallback.
 
 ## Development
 
@@ -66,3 +66,5 @@ Rebuild audit and decisions: `docs/rebuild/`.
 ## GWHYYY business operating system
 
 Start at [docs/business/README.md](docs/business/README.md) for the offer catalog, acquisition and market radar, product specs, delivery playbook, CV and profile drafts, and the 90-day execution backlog. This is a public repository: keep private commercial records, credentials, customer data and contracts elsewhere.
+
+Freedom Tech specialization: [service and implementation plan](docs/business/FREEDOM-TECH.md) · [public opportunities](docs/business/FREEDOM-TECH-OPPORTUNITIES.md). Canonical route: /services/freedom-tech, with /freedom-tech as a redirect.
