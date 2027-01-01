@@ -49,10 +49,17 @@ export function getSiteContentRecord(): SiteContentRecord {
   }
   if (!isObject(stored) || stored.schemaVersion !== defaultSiteContent.schemaVersion) {
     db.prepare("INSERT INTO site_content_revisions (version, document) VALUES (?, ?)").run(row.version, row.document);
-    // Version 5 updates positioning while preserving dashboard-managed evidence.
+    // Version 6 adds Freedom Tech to v5 without replacing dashboard edits; v4 migrates the full positioning.
     const previous = isObject(stored) && stored.schemaVersion === 4
       ? withDefaults(stored, defaultSiteContent) as SiteConfig : null;
-    const next = previous ? {
+    const v5 = isObject(stored) && stored.schemaVersion === 5
+      ? withDefaults(stored, defaultSiteContent) as SiteConfig : null;
+    const next = v5 ? {
+      ...v5,
+      schemaVersion: defaultSiteContent.schemaVersion,
+      capabilities: [...v5.capabilities, ...defaultSiteContent.capabilities.filter(item => item.slug === "freedom-tech" && !v5.capabilities.some(existing => existing.slug === item.slug))],
+      serviceOptions: [...v5.serviceOptions, ...defaultSiteContent.serviceOptions.filter(item => item.slug === "freedom-tech" && !v5.serviceOptions.some(existing => existing.slug === item.slug))],
+    } : previous ? {
       ...previous,
       schemaVersion: defaultSiteContent.schemaVersion,
       seo: { ...previous.seo, title: defaultSiteContent.seo.title, description: defaultSiteContent.seo.description, keywords: defaultSiteContent.seo.keywords },
