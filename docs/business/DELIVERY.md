@@ -30,3 +30,6 @@ Use OpenCode or equivalent agents for research, scaffolding, implementation, tes
 
 ## Commercial accounting
 Private tracker: revenue invoiced, cash received, refunds, direct tool/API/hosting costs, hours, estimated and actual margin, pipeline value, capacity. Track maintenance separately. Monthly check: which offer creates real collected revenue with sustainable effort? Adjust price and scope, not quality.
+
+## Freedom Tech delivery safeguards
+Confirm protocol/version, permissions and supported clients; work with synthetic fixtures and sandbox/test networks; document signing/key-custody boundaries, interoperability and payment authorization. Never request customer private keys, custody real funds or run automatic payments in tests. Do not promise audited encryption or compliance. Verify local legal/tax/foreign-payment requirements before accepting BTC-denominated compensation. See [FREEDOM-TECH.md](FREEDOM-TECH.md).
