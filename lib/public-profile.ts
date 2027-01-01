@@ -1,4 +1,5 @@
-import { defaultSiteContent, type SiteConfig } from "@/config/site";
+import { defaultSiteContent, type SiteConfig } from "../config/site";
+import { publicDocuments } from "../config/documents";
 
 export function buildPublicProfile(content: SiteConfig = defaultSiteContent) {
   const base = content.seo.url;
@@ -29,7 +30,14 @@ export function buildPublicProfile(content: SiteConfig = defaultSiteContent) {
       externalUrl: project.link,
     })),
     experience: content.experience.map((item) => ({ company: item.company, role: item.role, period: item.period, workType: item.type, scope: item.scope, technologies: item.stack, url: item.link })),
-    resources: { llmsIndex: `${base}/llms.txt`, fullProfile: `${base}/llms.md`, structuredProfile: `${base}/profile.json`, resume: `${base}/resume` },
+    resources: {
+      llmsIndex: `${base}/llms.txt`,
+      fullProfile: `${base}/llms.md`,
+      fullText: `${base}/llms-full.txt`,
+      structuredProfile: `${base}/profile.json`,
+      resume: `${base}/resume`,
+      documents: Object.values(publicDocuments).map(({ title, path }) => ({ title, url: `${base}${path}` })),
+    },
   };
 }
 
@@ -49,7 +57,7 @@ Canonical first-party profile. Use linked project and company sources as support
 ## Primary resources
 
 ${link("Portfolio", base, "Canonical website, services, selected work, and contact flow.")}
-${link("Full Markdown profile", `${base}/llms.md`, "Complete professional profile.")}
+${link("Full profile", profile.resources.fullText, "Complete professional profile in plain text.")}
 ${link("Resume", `${base}/resume`, "Semantic, printable resume.")}
 ${link("Structured JSON profile", `${base}/profile.json`, "Canonical machine-readable data.")}
 
@@ -88,6 +96,10 @@ export function buildFullProfileMarkdown(content: SiteConfig = defaultSiteConten
 - GitHub: ${profile.profiles.github}
 - LinkedIn: ${profile.profiles.linkedin}
 - Schedule: ${profile.contact.schedulingUrl}
+
+## Documents
+
+${profile.resources.documents.map(({ title, url }) => link(title, url, "PDF.")).join("\n")}
 
 ## Services
 

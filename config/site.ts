@@ -627,7 +627,7 @@ const siteConfig = {
         "Typed results instead of unpredictable exceptions",
       ],
       stack: ["Dart", "Nostr", "WebSockets", "Cryptography", "Protocol design"],
-      link: "https://pub.dev/packages/nostr",
+      link: "https://pub.dev/packages/dart_nostr",
       signal: "Nostr protocol library for Dart & Flutter",
       featured: true,
       order: 6,
@@ -689,7 +689,7 @@ const siteConfig = {
         },
         {
           label: "pub.dev package",
-          href: "https://pub.dev/packages/nostr",
+          href: "https://pub.dev/packages/dart_nostr",
           description: "Install the package in a Dart or Flutter project and browse its examples.",
         },
         {

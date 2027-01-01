@@ -1,6 +1,6 @@
 # Mohamed Anas Fikhi
 
-**Independent Software Engineer & Product Builder**
+**Independent Product & AI Execution Partner | Flutter & SDK Engineer**
 
 Casablanca, Morocco · Working remotely worldwide
 [work@gwhyyy.com](mailto:work@gwhyyy.com) · +212 760 386 573 · [gwhyyy.com](https://gwhyyy.com)
@@ -8,9 +8,7 @@ Casablanca, Morocco · Working remotely worldwide
 
 ## Summary
 
-I take products from first conversation to working, tested software. That includes SaaS and mobile applications, API integrations and SDKs, backend systems, and AI features designed to fail safely. Recent work includes an API intelligence platform served over the web, Android and MCP; an offline Android APK inspection tool with a shared CLI engine; and published Dart and Flutter packages maintained for other developers.
-
-I am an independent software engineer and product builder based in Casablanca, working remotely worldwide. My specializations are Flutter and Dart, backend systems and APIs, and developer tooling.
+I work directly with founders, businesses and agencies to build products, automate workflows, fix unfinished software and turn information into useful decisions. My engineering foundation includes Flutter and Dart, mobile applications, SDKs, backend systems, APIs and AI integrations. Selected work includes an API intelligence platform, an offline Android APK inspection tool and published developer packages.
 
 ## Core expertise
 
@@ -63,7 +61,7 @@ Stack: Flutter, Dart, REST APIs, SDK design, fintech
 A pure-Dart Nostr SDK covering relay transport, event signing, typed subscriptions, encryption, zaps, and media. I implemented the relay and subscription primitives, signing and NIP-44 encryption, and the typed interfaces for application developers.
 
 Stack: Dart, Nostr, WebSockets, cryptography, protocol design
-[Case study](https://gwhyyy.com/work/dart-nostr) · [Package](https://pub.dev/packages/nostr) · [Source](https://github.com/anasfik/nostr)
+[Case study](https://gwhyyy.com/work/dart-nostr) · [Package](https://pub.dev/packages/dart_nostr) · [Source](https://github.com/anasfik/nostr)
 
 ## Experience
 
@@ -96,7 +94,7 @@ Available for selected projects: remote contract work covering product builds, i
 
 ## How working together looks
 
-A short conversation about the problem and what done looks like. Then a written scope with deliverables, milestones, and a fixed quote, agreed before work starts. I build in small increments you can try as they land, and hand over working software with documentation your team can operate and extend without me.
+A short conversation about the problem and what done looks like, followed by an agreed written scope. Work proceeds through delivery, verification and handover; fees, milestones and support are agreed for each engagement.
 
 ## Contact
 

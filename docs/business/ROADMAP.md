@@ -1,6 +1,6 @@
 # 90-day execution backlog — starting 2027-01-01
 
-Status labels: [x] implemented in GitHub; [ ] not completed. No promise of dates or revenue. Prioritize client conversations and paid work over building.
+Status labels: [x] implemented on the branch or in the separate profile repository; [ ] not completed. Use the issue table to distinguish local proof, live deployment and commercial outcomes. Prioritize client conversations and paid work over building.
 
 ## Week 1 — reposition and sell
 - [x] Update GitHub profile README.
@@ -13,8 +13,26 @@ Status labels: [x] implemented in GitHub; [ ] not completed. No promise of dates
 - [ ] Fix stale Replicate release status on website; verify all case study metrics and dates.
 - [ ] Update LinkedIn headline/About, GitHub bio/pins, pub.dev publisher description. Do not remove existing proof.
 - [ ] Confirm employment/education facts, produce two ATS one-page PDFs and two-page capabilities PDF.
-- [ ] Create private CRM and payment/proposal templates. Confirm scope and availability.
+- [ ] Confirm the existing private dashboard is the prospect tracker of record. Confirm availability, proposal terms and payment setup.
 - [ ] Research 25 qualified opportunities using ACQUISITION.md; approach first 10 with verified evidence.
+
+### Evidence checkpoint — 2027-01-01
+- **Release ([#56](https://github.com/anasfik/gwhyyy/issues/56)):** [PR #55](https://github.com/anasfik/gwhyyy/pull/55) is open, draft and unmerged. Local changes make the content upgrade and revision archive atomic. On synthetic SQLite data, v4→v6 and v5→v6 preserved edited projects, media, contact and metrics; a forced v5 update failure left the active row and revision history intact. `npm test` passed 57/57; lint, typecheck and production build passed. Local HTTP checks passed for the seven service routes and their canonicals and CTAs, eight redirects, sitemap, partners, health and the dashboard login guard. Browser and SQLite checks confirmed Freedom Tech intake selection, one saved synthetic inquiry, duplicate handling and removal of analytics query strings. Email was disabled. Still required: reconcile live content, verify a backed-up production copy in staging, exercise authenticated dashboard and email, and rehearse rollback before requesting deployment approval.
+- **Acquisition ([#58](https://github.com/anasfik/gwhyyy/issues/58)):** Checked two current buyer briefs for unfinished Flutter apps. One was a poor scope/rate fit; the other is worth testing only as a separately funded release assessment, not a commitment to finish the app at the listed budget. Buyer willingness, owner availability and private contact history are unverified. No qualified approaches sent, pilots accepted, partnerships confirmed or revenue evidenced in this pass. Keep identifying info in the authorized private tracker. Prioritize the paid assessment and verified agency overflow over new tool development.
+
+### Issue handoff
+
+| Issue | Local status | Next action or gate |
+| --- | --- | --- |
+| [#56 Release](https://github.com/anasfik/gwhyyy/issues/56) | 59 tests, lint, typecheck and production build passed. Synthetic v4/v5 migration coverage protects dashboard data. Live `/resume` still serves the old copy, and `/partners` and `/services/freedom-tech` returned 404. | Owner approved the update. Verify the deployment target, reconcile live copy, stage a private backup, verify content and email delivery, and rehearse rollback before production. |
+| [#57 Public identity](https://github.com/anasfik/gwhyyy/issues/57) | Owner confirmed the résumé facts. Updated web résumé and three PDFs are ready for release. [GitHub bio](https://github.com/anasfik) was updated and read back; the existing website link was preserved. | Release and check live downloads before adding the profile README links. Check pins, LinkedIn and pub.dev through the owner accounts using [IDENTITY.md](IDENTITY.md). |
+| [#58 Acquisition](https://github.com/anasfik/gwhyyy/issues/58) | Existing `/dashboard/prospects` verified locally: anonymous API denied, signed-in dashboard created a synthetic row and preserved its source after reload. No qualified outreach sent. | Confirm owner access, deduplicate against private history, confirm assessment capacity and approve the first buyer-specific approach. |
+| [#59 Production Rescue](https://github.com/anasfik/gwhyyy/issues/59) | Tool deferred. [Bounded paid assessment](DELIVERY.md) is ready for review. | Validate the manual assessment with a paying buyer before building an additional tool. |
+| [#60 Agent Ready](https://github.com/anasfik/gwhyyy/issues/60) | Tool deferred. Reqistry remains the public evidence asset. | Confirm a specific buyer's API, SDK or MCP coverage gap before scoping a tool. |
+| [#61 Workflow Lab](https://github.com/anasfik/gwhyyy/issues/61) | Deferred; no funded workflow identified. | Start with one authorized workflow and synthetic fixtures after demand is confirmed. |
+| [#62 Delivery operations](https://github.com/anasfik/gwhyyy/issues/62) | Reusable delivery terms and a first-pilot draft in [DELIVERY.md](DELIVERY.md). | Confirm entity, invoicing, payment, tax and contract terms privately. Track milestones and collected cash there. |
+| [#63 Freedom Tech opportunities](https://github.com/anasfik/gwhyyy/issues/63) | Partial public recheck in [opportunity research](FREEDOM-TECH-OPPORTUNITIES.md); no partnership or funding confirmed. | Verify current openings and grant windows, then approve one qualified partner pitch or eligible application. |
+| [#64 Freedom Tech products](https://github.com/anasfik/gwhyyy/issues/64) | Deferred. No paid pilot or upstream sponsorship verified. | Pick one scope only after a buyer or maintainer commits to it. Use synthetic or test environments; no real funds or private keys. |
 
 ## Week 2 — use existing distribution
 - [ ] Add restrained paid-service CTA to FlutterGuard, Reqistry, Dart OpenAI, Replicate and relevant repos.
@@ -25,12 +43,12 @@ Status labels: [x] implemented in GitHub; [ ] not completed. No promise of dates
 - [ ] Record reply, objection and conversion data.
 
 ## Weeks 3–4 — test acquisition assets
-- [ ] Production Rescue MVP per PRODUCTS.md, release only after verification.
-- [ ] Agent Ready MVP and one properly authorized integration demo.
-- [ ] Workflow Lab with three runnable fixtures; publish only passing examples.
+- [ ] Production Rescue MVP per PRODUCTS.md, only after paid assessment demand and verification.
+- [ ] Agent Ready MVP and one properly authorized integration demo, only after a verified buyer gap.
+- [ ] Workflow Lab with three runnable fixtures, only after buyer demand; publish only passing examples.
 - [ ] First public API/SDK/MCP coverage report, dated sources and methodology.
 - [ ] /tools and /insights pages, public links and relevant CTAs.
-- [ ] Private opportunity engine MVP (CSV/SQLite first) with opt-out and dedup.
+- [ ] Measure prospect tracking in the existing private dashboard before adding any acquisition automation.
 - [ ] 50 additional qualified prospects, timeboxed; prioritize existing buyer requests over new code.
 - [ ] Evaluate which assets generated actual inquiries; cut irrelevant features.
 

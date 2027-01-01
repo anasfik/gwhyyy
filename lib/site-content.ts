@@ -1,6 +1,6 @@
-import { getDb } from "@/lib/db";
-import { defaultSiteContent, type SiteConfig } from "@/config/site";
-import { refreshPublicCopy } from "@/lib/public-copy";
+import { getDb } from "./db";
+import { defaultSiteContent, type SiteConfig } from "../config/site";
+import { refreshPublicCopy } from "./public-copy";
 
 type ContentRow = { document: string; version: number; updated_at: string };
 
@@ -30,29 +30,36 @@ function rowToRecord(row: ContentRow): SiteContentRecord {
   return { content: refreshPublicCopy(withDefaults(JSON.parse(row.document), defaultSiteContent) as SiteConfig), version: row.version, updatedAt: row.updated_at };
 }
 
+function readDocument(row: ContentRow | undefined): Json | null {
+  if (!row) return null;
+  try {
+    const stored: unknown = JSON.parse(row.document);
+    return isObject(stored) ? stored : null;
+  } catch {
+    return null;
+  }
+}
+
 export function getSiteContentRecord(): SiteContentRecord {
   const db = getDb();
-  const row = db.prepare("SELECT document, version, updated_at FROM site_content WHERE id = 1").get() as ContentRow | undefined;
-  if (!row) {
-    const document = JSON.stringify(defaultSiteContent);
-    db.prepare("INSERT INTO site_content (id, document, version) VALUES (1, ?, 1)").run(document);
-    return rowToRecord(db.prepare("SELECT document, version, updated_at FROM site_content WHERE id = 1").get() as ContentRow);
-  }
+  const select = db.prepare("SELECT document, version, updated_at FROM site_content WHERE id = 1");
+  const current = select.get() as ContentRow | undefined;
+  if (current && readDocument(current)?.schemaVersion === defaultSiteContent.schemaVersion) return rowToRecord(current);
 
-  // Public content shape 4 is the services-led rebuild. Keep an old document as a
-  // revision before replacing it so the dashboard can still inspect the previous copy.
-  let stored: unknown;
-  try {
-    stored = JSON.parse(row.document);
-  } catch {
-    stored = null;
-  }
-  if (!isObject(stored) || stored.schemaVersion !== defaultSiteContent.schemaVersion) {
+  // Re-read under the write lock. Archive and replace together, or leave both unchanged.
+  return db.transaction(() => {
+    const row = select.get() as ContentRow | undefined;
+    if (!row) {
+      db.prepare("INSERT INTO site_content (id, document, version) VALUES (1, ?, 1)").run(JSON.stringify(defaultSiteContent));
+      return rowToRecord(select.get() as ContentRow);
+    }
+    const stored = readDocument(row);
+    if (stored?.schemaVersion === defaultSiteContent.schemaVersion) return rowToRecord(row);
     db.prepare("INSERT INTO site_content_revisions (version, document) VALUES (?, ?)").run(row.version, row.document);
     // Version 6 adds Freedom Tech to v5 without replacing dashboard edits; v4 migrates the full positioning.
-    const previous = isObject(stored) && stored.schemaVersion === 4
+    const previous = stored?.schemaVersion === 4
       ? withDefaults(stored, defaultSiteContent) as SiteConfig : null;
-    const v5 = isObject(stored) && stored.schemaVersion === 5
+    const v5 = stored?.schemaVersion === 5
       ? withDefaults(stored, defaultSiteContent) as SiteConfig : null;
     const next = v5 ? {
       ...v5,
@@ -71,10 +78,8 @@ export function getSiteContentRecord(): SiteContentRecord {
       copy: { ...previous.copy, brand: defaultSiteContent.copy.brand, nav: defaultSiteContent.copy.nav, hero: defaultSiteContent.copy.hero, services: defaultSiteContent.copy.services, servicesPage: defaultSiteContent.copy.servicesPage, about: defaultSiteContent.copy.about, contact: defaultSiteContent.copy.contact, footer: defaultSiteContent.copy.footer, structured: defaultSiteContent.copy.structured, social: defaultSiteContent.copy.social },
     } : defaultSiteContent;
     db.prepare("UPDATE site_content SET document = ?, version = version + 1, updated_at = datetime('now') WHERE id = 1").run(JSON.stringify(next));
-    return rowToRecord(db.prepare("SELECT document, version, updated_at FROM site_content WHERE id = 1").get() as ContentRow);
-  }
-
-  return rowToRecord(row);
+    return rowToRecord(select.get() as ContentRow);
+  }).immediate();
 }
 
 export function getSiteContent() {

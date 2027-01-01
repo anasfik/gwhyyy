@@ -15,17 +15,18 @@ First-party analytics definitions, privacy, reporting, and alert ownership are d
 
 - `/` — positioning, seven services, selected work, process, FAQ, inquiry CTA
 - `/services` and `/services/[slug]` — seven service categories
-- `/work` and `/work/[slug]` — five case studies
+- `/work` and `/work/[slug]` — selected case studies
 - `/partners`, `/about`, `/contact`, `/resume`, `/privacy`
 - `/privacy/sandouk` — separate app policy
-- `/llms.txt`, `/llms.md`, `/profile.json` — machine-readable profile
+- `/llms.txt`, `/llms-full.txt`, `/llms.md`, `/profile.json` — machine-readable profile
+- `/documents/*.pdf` — two engineering CVs and the commercial capabilities brochure
 - `/dashboard` — authenticated lead inbox and content editor
 
 Legacy `/projects/*` and `/hire` links redirect permanently.
 
 ## Content
 
-`config/site.ts` is the typed default content: identity, four services, five projects, experience, metrics with sources, FAQ, form options, SEO, and machine-readable profiles.
+`config/site.ts` is the typed default content: identity, seven services, selected projects, experience, metrics with sources, FAQ, form options, SEO, and machine-readable profiles.
 
 At runtime the dashboard-edited SQLite document wins. Schema version 6 migrates v4 positioning and services while retaining dashboard-managed evidence; from v5 it adds Freedom Tech without replacing existing content. Back up and test a production database copy before deploying; older version handling follows the existing fallback.
 

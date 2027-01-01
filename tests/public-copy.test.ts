@@ -15,16 +15,16 @@ test("refreshes old dashboard copy without resetting content or changing the sto
   stored.copy.work.heading = "Selected work";
   const before = structuredClone(stored);
   const result = refreshPublicCopy(stored);
-  assert.equal(result.copy.hero.title, "AI-supercharged engineer who actually ships.");
-  assert.equal(result.copy.hero.subline, "SaaS products, mobile apps, API integrations, SDKs and AI features, built and shipped end to end by one accountable engineer.");
+  assert.equal(result.copy.hero.title, defaultSiteContent.copy.hero.title);
+  assert.equal(result.copy.hero.subline, defaultSiteContent.copy.hero.subline);
   assert.equal(result.copy.nav.primaryCta, "Reach out");
   assert.equal(result.copy.hero.ctaPrimary, "Reach out");
   assert.equal(result.copy.footer.linkContact, "Reach out");
   assert.equal(result.copy.contactPage.heading, "Reach out");
-  assert.equal(result.copy.services.heading, "One engineer, from first build to handover.");
+  assert.equal(result.copy.services.heading, defaultSiteContent.copy.services.heading);
   assert.equal(result.copy.work.heading, "What I made and work(ed) at");
   assert.deepEqual(result.projects, stored.projects);
-  assert.equal(result.schemaVersion, 4);
+  assert.equal(result.schemaVersion, before.schemaVersion);
   assert.deepEqual(stored, before);
 });
 

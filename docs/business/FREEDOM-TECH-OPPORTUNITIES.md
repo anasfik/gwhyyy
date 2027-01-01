@@ -9,6 +9,8 @@ Date: 2027-01-01. Preserved from the preceding GWHYYY research discussion. This 
 | Bitrefill | [Lightning developer](https://careers.bitrefill.com/jobs/8890545-lightning-developer) | Advertised fully remote; Lightning infrastructure, Nostr payments and agent payments. Verify role, demonstrate relevant skills and be transparent about node-operation experience. | Advertised role, recheck |
 | Freedom Tech Company | [Agency](https://freedomtech.co/) | Bitcoin/Nostr engineering, design and delivery. Approach as paid white-label implementation partner for Flutter, SDKs, protocols and AI client missions. | Partnership prospect only |
 
+**Partial recheck, 2027-01-01:** The Nostr Dev Team JobRack listing returned 404; the agency site is reachable but overflow demand and budget were not verified. Bitrefill's first-party listing still described a remote specialist role, not a paid pilot. No public signal of a subcontracting need was found on the Freedom Tech Company site. The [OpenSats Nostr Fund](https://opensats.org/funds/nostr) is relevant to open-source SDK maintenance, but the [application page](https://opensats.org/apply) and [FAQ](https://opensats.org/faq/application) did not establish that submissions were open. Do not count any of these as a confirmed commercial opportunity.
+
 ## Funded projects and commercial infrastructure
 | Project | Public evidence / contact route | Proposed mission; validation needed |
 |---|---|---|

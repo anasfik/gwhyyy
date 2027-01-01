@@ -25,6 +25,17 @@ Delivered and verified; next milestone; blockers and owner; decisions required; 
 ### Handover
 Deliverables; repository/artifact references; environment and config names (never values); deployment/runbook; tests; acceptance; dependencies; license; rollback; known limitations; access revocation; maintenance options.
 
+## Flutter release assessment — draft for owner approval
+**For a partially complete Flutter app:** a separately paid, bounded assessment to identify evidenced release blockers and help the owner decide what to address next. It does not commit to finishing or releasing the app.
+
+- **Inputs and bounds:** agree the target platform, release goal, specific flows and assessment timebox; obtain authorized least-privilege access, build instructions and reproducible symptoms. Use approved test data and a safe environment. If access or a build is unavailable, report the limitation rather than assuming a result.
+- **Included:** inspect the agreed build and release path; attempt the agreed representative checks; document observed blockers, evidence and a prioritized next-step plan using the assessment report template above.
+- **Excluded:** fixes, new features, complete app audit, production changes, store submission, security certification and guaranteed approval. Any implementation is separately scoped and agreed.
+- **Acceptance checklist:** report identifies the agreed scope and inputs; each finding has reproducible steps or other evidence and confidence; attempted checks and their results are recorded; untested areas and missing access are explicit; next steps are prioritized. Deliver the report through the agreed private channel; acceptance does not imply release readiness.
+- **Commercial terms:** use the existing proposal template to agree scope, timebox, fee, payment and acceptance before work. The catalog's assessment price is a test anchor, not a standing quote; confirm complexity, capacity and costs first.
+
+**Private operations gates:** (1) Owner revalidates the buyer's need, appropriate channel, authority and available capacity before any outreach; record only in an authorized private workspace. (2) Owner approves the tailored scope and terms; begin only after the buyer agrees and required permissions and access are confirmed. (3) Record evidence and acceptance privately, revoke temporary access at handover, and track invoiced and received amounts separately. No buyer records or credentials belong in this public repository.
+
 ## AI operating model
 Use OpenCode or equivalent agents for research, scaffolding, implementation, tests, docs and data processing; use source verification, review diffs, run checks and inspect outputs. Separate research, builder and reviewer roles logically; independent review is still required. Keep reusable instructions and templates versioned. Client data never goes to unapproved AI services. Store private notes separately. No agent may send commitments, spend money, publish private data or change production without authorized scope. Avoid running arbitrary downloaded scripts. Keep secrets in approved secret stores.
 

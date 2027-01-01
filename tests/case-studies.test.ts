@@ -50,7 +50,7 @@ test("refreshes recognized legacy case studies without resetting storage or pres
   }
   assert.deepEqual(result.projects.filter(project => !slugs.includes(project.slug)), stored.projects.filter(project => !slugs.includes(project.slug)));
   assert.deepEqual(stored, before);
-  assert.equal(result.schemaVersion, 4);
+  assert.equal(result.schemaVersion, before.schemaVersion);
   assert.deepEqual(refreshPublicCopy(result), result);
 });
 

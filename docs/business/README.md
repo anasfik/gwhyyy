@@ -31,4 +31,4 @@ This is a public repository. Public-source organization research may be document
 7. Review the market every week. Retire offers that do not produce qualified interest; keep positioning stable while improving packaging.
 
 ## What is implemented in this branch
-Seven services and dedicated service pages (including Freedom Tech), brand and homepage copy, partner page, migration of v4 content preserving project evidence, contact service categories and sitemap. GitHub profile README is updated separately. See roadmap for all remaining work. Website deployment, tests, CV exports and product releases are not implied.
+Seven services and dedicated service pages (including Freedom Tech), brand and homepage copy, partner page, local migration coverage for v4 and v5 content, contact categories and sitemap. Local changes also include an engineering résumé and two CV downloads, a two-page capabilities PDF, and machine-readable resources. See the [roadmap](ROADMAP.md) for verification evidence and release gates, and [identity](IDENTITY.md) for profile drafts. Local implementation does not imply live deployment, profile changes, product releases or revenue.
