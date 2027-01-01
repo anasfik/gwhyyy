@@ -6,6 +6,8 @@ Status labels: [x] implemented in GitHub; [ ] not completed. No promise of dates
 - [x] Update GitHub profile README.
 - [x] Implement new positioning, six offers, service-specific acceptance copy and partner page on a website branch.
 - [x] Update sitemap and design content migration preserving evidence.
+- [x] Add Freedom Tech service, intake, canonical service metadata and short redirect; document public opportunity list and specialized offers.
+- [ ] Verify v4→v6 and v5→v6 migrations on backed-up data; check seven service pages, /freedom-tech redirect, sitemap and contact selection.
 - [ ] Review branch diff, reconcile newer live content, back up database, test v4 migration including custom projects, run lint/typecheck/build and staging smoke tests, deploy after approval.
 - [ ] Verify website links, service CTA, mobile navigation, form submission, email notification, dashboard and analytics.
 - [ ] Fix stale Replicate release status on website; verify all case study metrics and dates.
@@ -58,3 +60,11 @@ After 20–30 highly qualified approaches per offer without substantive interest
 
 ## Release checklist
 Existing source branch is feat/rebuild-freelance-site, not main. Create PR against it, review against live deployed source and database content. Backup and validate migration on a copy; check all existing project routes, legacy redirects, service routes, partner page, metadata/sitemap, contact form/server validation, no PII analytics and profile JSON/llms files. Run npm ci (or npm install if no lock), npm run lint, npm run typecheck, npm run build. Test staging and rollback procedure. Merge only after passing verification; deploy using existing approved deploy process. Verify live routes and actual content. Keep private business records outside this public repository.
+
+## Freedom Tech parallel workstream (added 2027-01-01)
+- [ ] Revalidate public job listings, grant eligibility, protocol project needs and public channels using [FREEDOM-TECH-OPPORTUNITIES.md](FREEDOM-TECH-OPPORTUNITIES.md).
+- [ ] Approach qualified agencies and maintainers with scoped paid pilots; tailor specialist applications where appropriate.
+- [ ] Prepare a credible Btrust/OpenSats/HRF funding proposal for existing SDK maintenance/interoperability, subject to eligibility and open funding.
+- [ ] Add verified protocol evidence and commercial CTAs to existing SDKs and CV/brochure.
+- [ ] Validate buyer demand for five specialized tool ideas in [FREEDOM-TECH.md](FREEDOM-TECH.md); build only approved, scoped priorities.
+- [ ] Track actual replies, contracts, grants and payments privately; compare with broader acquisition performance.
