@@ -13,8 +13,10 @@ Brand: GWHYYY. Position: Independent Product & AI Execution Partner. Promise: Br
 - [Delivery and business operations](DELIVERY.md)
 - [CVs, capabilities and public profile changes](IDENTITY.md)
 - [90-day execution backlog and metrics](ROADMAP.md)
+- [Freedom Tech specialized practice](FREEDOM-TECH.md)
+- [Freedom Tech public opportunity research, jobs, partnerships and funding](FREEDOM-TECH-OPPORTUNITIES.md)
 
-This is a public repository. Never put leads, private account records, contract details, customer source, credentials, pricing negotiation history, confidential internal data, or actual financial records here. Use a separate private workspace/repository for business records and the acquisition engine. Do not publish employers' work without consent.
+This is a public repository. Public-source organization research may be documented, but never put private lead/contact records, private account records, contract details, customer source, credentials, pricing negotiation history, confidential internal data, or actual financial records here. Use a separate private workspace/repository for business records and the acquisition engine. Do not publish employers' work without consent.
 
 ## Conversation archive
 - [2027-01-01 — GWHYYY business transformation conversation](conversations/2027-01-01-gwhyyy-transformation.md): detailed chronological discussion, strategic rationale, original requests, implementation outcomes and continuation handoff.
@@ -29,4 +31,4 @@ This is a public repository. Never put leads, private account records, contract 
 7. Review the market every week. Retire offers that do not produce qualified interest; keep positioning stable while improving packaging.
 
 ## What is implemented in this branch
-Six services and dedicated service pages, brand and homepage copy, partner page, migration of v4 content preserving project evidence, contact service categories and sitemap. GitHub profile README is updated separately. See roadmap for all remaining work. Website deployment, tests, CV exports and product releases are not implied.
+Seven services and dedicated service pages (including Freedom Tech), brand and homepage copy, partner page, migration of v4 content preserving project evidence, contact service categories and sitemap. GitHub profile README is updated separately. See roadmap for all remaining work. Website deployment, tests, CV exports and product releases are not implied.
