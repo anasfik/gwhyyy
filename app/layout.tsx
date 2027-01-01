@@ -119,7 +119,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         serviceType: capabilities.map((capability) => capability.title),
         hasOfferCatalog: {
           "@type": "OfferCatalog",
-          name: "Engineering services",
+          name: "Mobile Development and AI Solutions",
           itemListElement: capabilities.map((capability) => ({
             "@type": "Offer",
             itemOffered: {

@@ -3,17 +3,22 @@ import Link from "next/link";
 import SiteShell from "@/components/layout/SiteShell";
 import ContactForm from "@/components/site/ContactForm";
 import { getProjects, getSiteContent } from "@/lib/site-content";
+import { normalizeContactService } from "@/lib/service-taxonomy";
 
-export const revalidate = 300;
+export const dynamic = "force-dynamic";
 
 export function generateMetadata(): Metadata {
   const { seo, copy } = getSiteContent();
   const url = `${seo.url}/contact`;
+  const title = copy.nav.primaryCta;
+  const description = "Discuss a Flutter mobile app or practical AI integration project. Send a brief and review scope in writing before work starts.";
+  const images = [{ url: "/opengraph-image", width: 1200, height: 630 }];
   return {
-    title: copy.nav.primaryCta,
-    description: copy.contactPage.body,
+    title,
+    description,
     alternates: { canonical: url },
-    openGraph: { url, title: `Contact — ${copy.brand.name}`, description: copy.contactPage.body, images: [{ url: "/opengraph-image", width: 1200, height: 630 }] },
+    openGraph: { url, title: `Contact — ${copy.brand.name}`, description, images },
+    twitter: { card: "summary_large_image", title: `Contact — ${copy.brand.name}`, description, images, creator: seo.twitterHandle },
   };
 }
 
@@ -23,7 +28,8 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
   const { personal, availability, copy, links, seo, serviceOptions, projectStages, contactMethods } = content;
   const projects = getProjects(content);
   const sourceProject = from ? projects.find((project) => project.slug === from) : undefined;
-  const defaultService = serviceOptions.some((option) => option.slug === service) ? service : "";
+  const normalizedService = normalizeContactService(service);
+  const defaultService = normalizedService && serviceOptions.some((option) => option.slug === normalizedService) ? normalizedService : "";
   const url = `${seo.url}/contact`;
   const jsonLd = {
     "@context": "https://schema.org",

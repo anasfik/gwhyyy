@@ -1,6 +1,13 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import SiteShell from "@/components/layout/SiteShell";
 import { getSiteContent } from "@/lib/site-content";
+
+export const metadata: Metadata = {
+  title: "Page not found",
+  description: "The requested page could not be found.",
+  robots: { index: false, follow: false },
+};
 
 export default function NotFound() {
   const { copy } = getSiteContent();

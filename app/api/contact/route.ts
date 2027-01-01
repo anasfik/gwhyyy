@@ -3,6 +3,8 @@ import { NextRequest, NextResponse } from "next/server";
 import { getDb } from "@/lib/db";
 import { getIp, isRateLimited } from "@/lib/rate-limit";
 import { getSiteContent } from "@/lib/site-content";
+import { normalizeContactService } from "@/lib/service-taxonomy";
+import { formatServiceDetails, normalizeServiceDetails, type ServiceDetails } from "@/lib/contact-details";
 import { analyticsContextFromRequest, recordContactOutcome, type ContactOutcome } from "@/lib/analytics";
 
 type EmailStatus = "sent" | "failed" | "not_configured" | "pending";
@@ -19,6 +21,7 @@ type Lead = {
   timeframe: string;
   contactMethod: string;
   extra: string;
+  serviceDetails: ServiceDetails;
   source: string;
   submissionId: string;
 };
@@ -54,6 +57,7 @@ async function notifyByEmail(lead: Lead, fallbackEmail: string): Promise<{ statu
     lead.timeframe ? `Start timeframe: ${lead.timeframe}` : "",
     lead.contactMethod ? `Preferred contact: ${lead.contactMethod}` : "",
     lead.source ? `Referring case study: ${lead.source}` : "",
+    ...formatServiceDetails(lead.serviceDetails),
     "",
     "Project description:",
     lead.description,
@@ -135,13 +139,15 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ ok: true }, { status: 201 });
   }
 
-  const service = stringField(body.service, 80);
+  const rawService = stringField(body.service, 80);
+  const service = normalizeContactService(rawService);
+  const parsedDetails = normalizeServiceDetails(service ?? "", body.serviceDetails);
   const stage = stringField(body.stage, 80);
   const lead: Lead = {
     name: stringField(body.name, 200),
     email: stringField(body.email, 200).toLowerCase(),
-    service,
-    serviceLabel: services.get(service) ?? "",
+    service: service ?? rawService,
+    serviceLabel: service ? services.get(service) ?? "" : "",
     stage,
     description: stringField(body.description, 5000),
     company: stringField(body.company, 300),
@@ -149,6 +155,7 @@ export async function POST(req: NextRequest) {
     timeframe: stringField(body.timeframe, 200),
     contactMethod: stringField(body.contactMethod, 80),
     extra: stringField(body.extra, 3000),
+    serviceDetails: parsedDetails.ok ? parsedDetails.details : {},
     source: projectSlugs.has(stringField(body.source, 100)) ? stringField(body.source, 100) : "",
     submissionId: /^[a-zA-Z0-9-]{8,64}$/.test(stringField(body.submissionId, 64)) ? stringField(body.submissionId, 64) : crypto.randomUUID(),
   };
@@ -156,6 +163,7 @@ export async function POST(req: NextRequest) {
   if (!lead.name || !lead.email || !lead.description || !lead.serviceLabel || !stages.has(stage)) {
     return invalid("Missing or invalid required fields");
   }
+  if (!parsedDetails.ok) return invalid(parsedDetails.error);
   if (lead.description.length < 20) {
     return invalid("Project description is too short");
   }
@@ -172,14 +180,21 @@ export async function POST(req: NextRequest) {
   const existing = db.prepare("SELECT id, email_status FROM contacts WHERE submission_id = ?").get(lead.submissionId) as { id: number; email_status: string | null } | undefined;
   if (existing) {
     outcome("duplicate");
-    return NextResponse.json({ ok: true, id: existing.id, duplicate: true, notified: existing.email_status === "sent" }, { status: 200 });
+    return NextResponse.json({
+      ok: true,
+      id: existing.id,
+      stored: true,
+      duplicate: true,
+      notified: existing.email_status === "sent",
+      notificationStatus: existing.email_status ?? "pending",
+    }, { status: 200 });
   }
 
   const message = lead.extra ? `${lead.description}\n\nAdditional context:\n${lead.extra}` : lead.description;
   let insertedId: number;
   try {
     const result = db.prepare(
-      "INSERT INTO contacts (name, email, subject, budget, message, ip_hash, service, stage, company, company_website, timeframe, contact_method, source, submission_id, email_status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+      "INSERT INTO contacts (name, email, subject, budget, message, ip_hash, service, stage, company, company_website, timeframe, contact_method, source, submission_id, email_status, service_details) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
     ).run(
       lead.name,
       lead.email,
@@ -196,6 +211,7 @@ export async function POST(req: NextRequest) {
       lead.source,
       lead.submissionId,
       "pending",
+      Object.keys(lead.serviceDetails).length ? JSON.stringify(lead.serviceDetails) : null,
     );
     insertedId = Number(result.lastInsertRowid);
   } catch (error) {
@@ -215,5 +231,11 @@ export async function POST(req: NextRequest) {
   }
   outcome("submitted", lead.source ? `/work/${lead.source}` : "");
 
-  return NextResponse.json({ ok: true, id: insertedId, notified: delivery.status === "sent" }, { status: 201 });
+  return NextResponse.json({
+    ok: true,
+    id: insertedId,
+    stored: true,
+    notified: delivery.status === "sent",
+    notificationStatus: delivery.status,
+  }, { status: 201 });
 }

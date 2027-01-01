@@ -31,16 +31,16 @@ export async function GET(req: NextRequest) {
     params.push(stage);
   }
   if (q) {
-    clauses.push("(name LIKE ? OR email LIKE ? OR subject LIKE ? OR message LIKE ? OR company LIKE ? OR service LIKE ?)");
+    clauses.push("(name LIKE ? OR email LIKE ? OR subject LIKE ? OR message LIKE ? OR company LIKE ? OR service LIKE ? OR service_details LIKE ?)");
     const like = `%${q}%`;
-    params.push(like, like, like, like, like, like);
+    params.push(like, like, like, like, like, like, like);
   }
 
   const where = clauses.length ? `WHERE ${clauses.join(" AND ")}` : "";
   const total = (db.prepare(`SELECT COUNT(*) as count FROM contacts ${where}`).get(...params) as CountRow).count;
   const rows = db.prepare(
     `SELECT id, name, email, subject, budget, message, status, lead_stage, notes, follow_up_at, created_at, updated_at,
-            service, stage, company, company_website, timeframe, contact_method, source, email_status
+            service, stage, service_details, company, company_website, timeframe, contact_method, source, email_status
      FROM contacts ${where}
      ORDER BY created_at DESC LIMIT ? OFFSET ?`
   ).all(...params, perPage, offset);

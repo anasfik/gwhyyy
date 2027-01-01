@@ -19,12 +19,23 @@ async (page) => {
       check(await p.locator("body").evaluate(e => getComputedStyle(e).color) !== light, `${path} ignores system dark mode`);
     }
     await p.goto(`${base}/contact?service=ai-engineering&from=reqistry`);
-    check((await p.title()).startsWith("Reach out"), "Contact title still uses old CTA");
+    check((await p.title()).startsWith("Discuss a project"), "Contact title misses canonical CTA");
+    check(await p.locator('input[value="ai-solutions"]').isChecked(), "Legacy service query was not normalized");
+    const tracking = [];
+    await p.route("**/api/track", async route => {
+      tracking.push(route.request().postDataJSON());
+      await route.fulfill({ status: 204 });
+    });
     await p.locator("#name").fill("QA isolated form");
+    await p.locator('input[value="mobile-development"]').check();
+    await p.locator('input[value="ai-solutions"]').check();
     await p.locator("#email").fill("qa@example.invalid");
     await p.locator("#stage").selectOption({ index: 1 });
     const description = "A QA-only test of safe submission failure and retry behavior.";
     await p.locator("#description").fill(description);
+    check(tracking.some(row => row.event === "inquiry_service:mobile-development"), "Mobile selection was not tracked");
+    check(tracking.some(row => row.event === "inquiry_service:ai-solutions"), "AI selection was not tracked");
+    check(!JSON.stringify(tracking).includes("qa@example.invalid") && !JSON.stringify(tracking).includes(description), "Form content leaked into analytics");
     const ids = [];
     await p.route("**/api/contact", async route => {
       ids.push(route.request().postDataJSON().submissionId);
@@ -52,17 +63,25 @@ async (page) => {
     release();
     await p.unroute("**/api/contact");
     check(ids.length === 2 && ids[0] === ids[1], "Retry changed the deduplication ID");
+    for (const body of ['{"ok":true}', '{"ok":true,"stored":false}']) {
+      await p.route("**/api/contact", route => route.fulfill({ status: 201, contentType: "application/json", body }));
+      await p.getByRole("button", { name: "Send inquiry", exact: true }).click();
+      await p.locator("p[role=alert]").waitFor();
+      check(await p.locator("#description").inputValue() === description, "Unconfirmed storage erased the inquiry");
+      await p.unroute("**/api/contact");
+    }
     if (!failures.length) {
-      await p.route("**/api/contact", route => route.fulfill({ status: 201, contentType: "application/json", body: '{"ok":true,"id":1}' }));
+      await p.route("**/api/contact", route => route.fulfill({ status: 201, contentType: "application/json", body: '{"ok":true,"id":1,"stored":true,"notified":false,"notificationStatus":"failed"}' }));
       await p.getByRole("button", { name: "Send inquiry", exact: true }).click();
       const success = p.locator('div[role="status"]');
       await success.waitFor();
       check(await success.evaluate(e => document.activeElement === e), "Success confirmation is not focused");
+      check((await success.innerText()).includes("notification failed"), "Failed notification is incorrectly called pending");
     }
   } finally {
     release?.();
     await context.close();
   }
   if (failures.length) throw new Error(failures.join("\n"));
-  return { pass: true, timeout: true, retry: true, focus: true, policies: 3, heroPriority: true };
+  return { pass: true, timeout: true, retry: true, storageConfirmation: true, notificationFailure: true, focus: true, policies: 3, heroPriority: true };
 }

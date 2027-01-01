@@ -27,6 +27,15 @@ type ContactCopy = {
   fieldExtra: string;
   optional: string;
   privacyNote: string;
+  mobileDetailsLabel?: string;
+  mobilePlatform?: string;
+  mobileAppStage?: string;
+  mobileCodebase?: string;
+  mobileStoreStatus?: string;
+  aiDetailsLabel?: string;
+  aiWorkflow?: string;
+  aiInputsOutputs?: string;
+  aiHumanApproval?: string;
 };
 
 type Props = {
@@ -52,6 +61,13 @@ const emptyForm = {
   contactMethod: "",
   extra: "",
   website: "",
+  mobilePlatform: "",
+  mobileAppStage: "",
+  mobileCodebase: "",
+  mobileStoreStatus: "",
+  aiWorkflow: "",
+  aiInputsOutputs: "",
+  aiHumanApproval: "",
 };
 
 function track(event: string) {
@@ -68,6 +84,7 @@ export default function ContactForm({ copy, email, services, stages, contactMeth
   const initialService = services.some((option) => option.slug === defaultService) ? defaultService ?? "" : "";
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [form, setForm] = useState({ ...emptyForm, service: initialService });
+  const [notificationStatus, setNotificationStatus] = useState("");
   const [mountedAt] = useState(() => Date.now());
   const [submissionId, setSubmissionId] = useState(() => crypto.randomUUID());
   const started = useRef(false);
@@ -86,7 +103,9 @@ export default function ContactForm({ copy, email, services, stages, contactMeth
     if (!started.current) {
       started.current = true;
       track("inquiry_start");
+      if (form.service && event.target.name !== "service") track(`inquiry_service:${form.service}`);
     }
+    if (event.target.name === "service" && services.some((option) => option.slug === event.target.value)) track(`inquiry_service:${event.target.value}`);
     setForm((current) => ({ ...current, [event.target.name]: event.target.value }));
     if (status === "error") setStatus("idle");
   };
@@ -95,6 +114,21 @@ export default function ContactForm({ copy, email, services, stages, contactMeth
     event.preventDefault();
     setStatus("sending");
     track("inquiry_submit");
+    const serviceDetails =
+      form.service === "mobile-development"
+        ? {
+            platform: form.mobilePlatform,
+            appStage: form.mobileAppStage,
+            codebase: form.mobileCodebase,
+            storeStatus: form.mobileStoreStatus,
+          }
+        : form.service === "ai-solutions"
+          ? {
+              workflow: form.aiWorkflow,
+              inputsOutputs: form.aiInputsOutputs,
+              humanApproval: form.aiHumanApproval,
+            }
+          : {};
     const controller = new AbortController();
     const timeout = window.setTimeout(() => controller.abort(), 20_000);
     try {
@@ -104,12 +138,16 @@ export default function ContactForm({ copy, email, services, stages, contactMeth
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ...form,
+          serviceDetails,
           submissionId,
           source: source ?? "",
           submittedAt: mountedAt,
         }),
       });
       if (!response.ok) throw new Error("Submission failed");
+      const result = (await response.json().catch(() => ({}))) as { stored?: boolean; notified?: boolean; notificationStatus?: string };
+      if (result.stored !== true) throw new Error("Storage not confirmed");
+      setNotificationStatus(result.notificationStatus ?? (result.notified ? "sent" : "pending"));
       setStatus("sent");
     } catch {
       setStatus("error");
@@ -120,6 +158,7 @@ export default function ContactForm({ copy, email, services, stages, contactMeth
 
   function reset() {
     setForm({ ...emptyForm });
+    setNotificationStatus("");
     setSubmissionId(crypto.randomUUID());
     setStatus("idle");
   }
@@ -132,6 +171,11 @@ export default function ContactForm({ copy, email, services, stages, contactMeth
         </span>
         <h2 className="mt-7 text-3xl font-semibold tracking-[-.05em]">{copy.successHeading}</h2>
         <p className="mt-4 max-w-lg leading-7 text-muted">{copy.successBody}</p>
+        {notificationStatus !== "sent" && (
+          <p className="mt-3 max-w-lg text-sm leading-6 text-muted">
+            Saved to the inquiry queue. Email notification {notificationStatus === "failed" ? "failed" : notificationStatus === "not_configured" ? "is not configured yet" : "is pending"}; the inquiry is still stored for review.
+          </p>
+        )}
         <div className="mt-8 flex flex-wrap items-center gap-5">
           <button type="button" onClick={reset} className="border-b border-ink pb-1 text-sm font-medium">
             {copy.againLabel}
@@ -165,7 +209,7 @@ export default function ContactForm({ copy, email, services, stages, contactMeth
         <legend className="label mb-3 text-muted">
           {copy.fieldService} <span className="text-danger">*</span>
         </legend>
-        <div className="grid gap-2 sm:grid-cols-2">
+        <div className="grid gap-2 sm:grid-cols-3">
           {services.map((service) => (
             <label key={service.slug} className={`flex min-h-12 cursor-pointer items-center gap-3 border px-3.5 py-2 text-sm transition-colors ${form.service === service.slug ? "border-forest bg-forest text-paper" : "border-line bg-raised hover:border-forest"}`}>
               <input
@@ -195,6 +239,49 @@ export default function ContactForm({ copy, email, services, stages, contactMeth
       <Field label={copy.fieldDescription} id="description" required hint="What are you building, what is failing, or what should change?">
         <textarea id="description" name="description" required minLength={20} maxLength={5000} rows={6} value={form.description} onChange={change} className="field resize-y" aria-describedby="description-hint" />
       </Field>
+
+      {form.service === "mobile-development" && (
+        <details className="border border-line bg-raised">
+          <summary className="min-h-12 cursor-pointer px-4 py-3 text-sm font-medium">{copy.mobileDetailsLabel ?? "Optional mobile details"}</summary>
+          <fieldset className="border-t border-line p-4">
+            <legend className="sr-only">{copy.mobileDetailsLabel ?? "Optional mobile details"}</legend>
+            <div className="grid gap-5 sm:grid-cols-2">
+              <Field label={copy.mobilePlatform ?? "Mobile platform"} id="mobilePlatform">
+                <input id="mobilePlatform" name="mobilePlatform" maxLength={120} placeholder="iOS, Android, or both" value={form.mobilePlatform} onChange={change} className="field" />
+              </Field>
+              <Field label={copy.mobileAppStage ?? "App stage"} id="mobileAppStage">
+                <input id="mobileAppStage" name="mobileAppStage" maxLength={120} placeholder="New app, live app, feature sprint" value={form.mobileAppStage} onChange={change} className="field" />
+              </Field>
+              <Field label={copy.mobileCodebase ?? "Existing codebase"} id="mobileCodebase">
+                <input id="mobileCodebase" name="mobileCodebase" maxLength={200} placeholder="New build or existing repository" value={form.mobileCodebase} onChange={change} className="field" />
+              </Field>
+              <Field label={copy.mobileStoreStatus ?? "Store status"} id="mobileStoreStatus">
+                <input id="mobileStoreStatus" name="mobileStoreStatus" maxLength={160} placeholder="Not submitted, live, updating" value={form.mobileStoreStatus} onChange={change} className="field" />
+              </Field>
+            </div>
+          </fieldset>
+        </details>
+      )}
+
+      {form.service === "ai-solutions" && (
+        <details className="border border-line bg-raised">
+          <summary className="min-h-12 cursor-pointer px-4 py-3 text-sm font-medium">{copy.aiDetailsLabel ?? "Optional AI workflow details"}</summary>
+          <fieldset className="border-t border-line p-4">
+            <legend className="sr-only">{copy.aiDetailsLabel ?? "Optional AI workflow details"}</legend>
+            <div className="grid gap-5">
+              <Field label={copy.aiWorkflow ?? "AI workflow"} id="aiWorkflow">
+                <textarea id="aiWorkflow" name="aiWorkflow" rows={2} maxLength={500} placeholder="What task should the AI support inside the product?" value={form.aiWorkflow} onChange={change} className="field resize-y" />
+              </Field>
+              <Field label={copy.aiInputsOutputs ?? "Inputs and outputs"} id="aiInputsOutputs">
+                <textarea id="aiInputsOutputs" name="aiInputsOutputs" rows={2} maxLength={500} placeholder="Sample inputs and the output you expect" value={form.aiInputsOutputs} onChange={change} className="field resize-y" />
+              </Field>
+              <Field label={copy.aiHumanApproval ?? "Human approval"} id="aiHumanApproval">
+                <textarea id="aiHumanApproval" name="aiHumanApproval" rows={2} maxLength={500} placeholder="Which actions must a person approve or confirm?" value={form.aiHumanApproval} onChange={change} className="field resize-y" />
+              </Field>
+            </div>
+          </fieldset>
+        </details>
+      )}
 
       <details className="border border-line bg-raised">
         <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 px-4 py-3 text-sm">
@@ -232,7 +319,8 @@ export default function ContactForm({ copy, email, services, stages, contactMeth
 
       {status === "error" && (
         <p ref={errorRef} tabIndex={-1} className="border border-danger bg-raised px-4 py-3 text-sm text-danger" role="alert">
-          {copy.errorMessage}
+          {copy.errorMessage}{" "}
+          <a href={`mailto:${email}`} className="underline underline-offset-2">Open email app</a>
         </p>
       )}
 
@@ -257,7 +345,7 @@ function Field({ label, id, required, hint, children }: { label: string; id: str
   return (
     <div className="grid gap-2">
       <label htmlFor={id} className="text-sm font-medium">
-        {label} {required ? <span className="text-danger" aria-hidden="true">*</span> : <span className="text-xs font-normal text-muted">({hint ? "optional" : "optional"})</span>}
+        {label} {required ? <span className="text-danger" aria-hidden="true">*</span> : <span className="text-xs font-normal text-muted">(optional)</span>}
       </label>
       {hint && <p id={`${id}-hint`} className="text-xs leading-5 text-muted">{hint}</p>}
       {children}

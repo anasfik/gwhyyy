@@ -7,13 +7,17 @@ import { getProjects, getSiteContent } from "@/lib/site-content";
 export const revalidate = 300;
 
 export function generateMetadata(): Metadata {
-  const { seo, personal, copy } = getSiteContent();
+  const { seo, personal } = getSiteContent();
   const url = `${seo.url}/about`;
+  const title = `About ${personal.name}`;
+  const description = `${personal.name} — mobile developer and AI solutions engineer in ${personal.location}, building production Flutter apps and practical AI features.`;
+  const images = [{ url: "/opengraph-image", width: 1200, height: 630 }];
   return {
-    title: `About ${personal.name}`,
-    description: copy.about.body,
+    title,
+    description,
     alternates: { canonical: url },
-    openGraph: { url, title: `About ${personal.name}`, description: copy.about.body, images: [{ url: "/opengraph-image", width: 1200, height: 630 }] },
+    openGraph: { url, title, description, images },
+    twitter: { card: "summary_large_image", title, description, images, creator: seo.twitterHandle },
   };
 }
 

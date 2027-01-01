@@ -7,7 +7,7 @@ import ProjectShowcase from "@/components/site/ProjectShowcase";
 import ProjectLogoStrip from "@/components/site/ProjectLogoStrip";
 import { getProjects, getSiteContent } from "@/lib/site-content";
 
-export const revalidate = 300;
+export const dynamic = "force-dynamic";
 
 export function generateMetadata(): Metadata {
   const { seo, personal, copy } = getSiteContent();
@@ -26,8 +26,11 @@ export function generateMetadata(): Metadata {
 
 export default function HomePage() {
   const content = getSiteContent();
-  const { problems, process, capabilities, faq, copy, links } = content;
+  const { problems, process, capabilities, faq, copy, links, personal } = content;
   const projects = getProjects(content);
+  const heroProof = ["gathr", "dart-openai", "replicate-dart"]
+    .map((slug) => projects.find((project) => project.slug === slug))
+    .filter((project): project is (typeof projects)[number] => Boolean(project));
   const flagship = projects[0];
   const rest = projects.slice(1);
   const flagshipImage = flagship?.media?.[0];
@@ -46,19 +49,37 @@ export default function HomePage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
 
       <section className="border-b border-line" aria-labelledby="hero-title">
-        <div className="shell grid grid-cols-1 gap-10 py-12 md:py-16 lg:grid-cols-[.9fr_1.1fr] lg:items-center lg:gap-14">
+        <div className="shell grid grid-cols-1 gap-10 py-10 md:py-14 lg:grid-cols-[1.05fr_.95fr] lg:items-center lg:gap-14">
           <div className="enter min-w-0">
-            <h1 id="hero-title" className="display max-w-[19ch] text-[clamp(2.5rem,4.2vw,3.6rem)] font-semibold">
+            <p className="label text-muted">{personal.name} / {personal.handle} · {copy.hero.eyebrow}</p>
+            <h1 id="hero-title" className="display mt-4 max-w-[18ch] text-[clamp(2.5rem,4.4vw,3.9rem)] font-semibold">
               {copy.hero.title}
             </h1>
-            <p className="prose-measure mt-7 max-w-[38ch] text-pretty text-lg leading-8 text-muted md:text-xl">{copy.hero.subline}</p>
-            <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <p className="prose-measure mt-5 max-w-[42ch] text-pretty text-lg leading-8 text-muted md:text-xl">{copy.hero.subline}</p>
+            <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2">
               <Link href="/contact" className="inline-flex min-h-12 items-center justify-center bg-ink px-6 py-3 text-sm font-medium text-paper transition-colors hover:bg-forest active:translate-y-px">
                 {copy.hero.ctaPrimary}
               </Link>
-              <Link href="/work" className="link-arrow inline-flex min-h-12 items-center justify-center gap-2 px-2 text-sm font-medium sm:px-5">
+              <Link href="/work" className="link-arrow inline-flex min-h-12 items-center justify-center gap-2 px-1 text-sm font-medium">
                 {copy.hero.ctaSecondary} <span aria-hidden="true">→</span>
               </Link>
+              <Link href="/resume" className="inline-flex min-h-12 items-center px-1 text-sm font-medium underline underline-offset-4 hover:text-forest">
+                {copy.hero.resumeLabel}
+              </Link>
+            </div>
+            <div className="mt-7 border-t border-line pt-4" aria-label={copy.hero.proofLabel}>
+              <p className="label text-muted">{copy.hero.proofLabel}</p>
+              <ul className="mt-2 grid gap-1.5">
+                {heroProof.map((project) => (
+                  <li key={project.slug}>
+                    <Link href={`/work/${project.slug}`} data-track={`case_cta:${project.slug}`} className="group flex flex-wrap items-baseline gap-x-2 text-sm leading-6">
+                      <span className="font-medium group-hover:text-forest">{project.name}</span>
+                      <span className="text-muted">— {project.signal}</span>
+                      <span className="text-forest" aria-hidden="true">→</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
 
@@ -216,6 +237,9 @@ export default function HomePage() {
               <a href={links.email} className="inline-flex min-h-12 items-center border border-ink/30 px-6 text-sm font-medium hover:bg-ink hover:text-paper">
                 Email directly
               </a>
+              <Link href="/about" className="inline-flex min-h-12 items-center border border-ink/30 px-6 text-sm font-medium hover:bg-ink hover:text-paper">
+                More about me
+              </Link>
             </div>
           </div>
         </div>

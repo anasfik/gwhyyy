@@ -5,63 +5,37 @@ import { notFound } from "next/navigation";
 import SiteShell from "@/components/layout/SiteShell";
 import { getProjects, getSiteContent } from "@/lib/site-content";
 
-const SERVICE_SEO: Record<string, { title: string; h1: string; intro: string; inputs: string; output: string; done: string }> = {
-  "product-engineering": {
-    "title": "Idea to Product | Web, Mobile & Internal Tools",
-    "h1": "Turn your idea into a working product",
-    "intro": "Start with one customer journey.",
-    "inputs": "Problem, users, existing prototype and constraints.",
-    "output": "Scoped first release and acceptance checks.",
-    "done": "The agreed journey works in staging and handover is documented."
+const SERVICE_SEO: Record<string, { title: string; description: string; h1: string; intro: string; inputs: string; output: string; done: string; faq: { question: string; answer: string }[] }> = {
+  "mobile-development": {
+    title: "Freelance Flutter Developer for iOS & Android",
+    description: "Hire an independent Flutter developer for iOS and Android apps, SDK integrations, app audits, and release fixes. Review project proof and discuss your scope.",
+    h1: "Flutter app development for iOS and Android.",
+    intro: "Start with one releasable mobile flow, an ailing Flutter codebase, or an SDK/API integration blocking the app.",
+    inputs: "Requirements or the existing Flutter codebase, the target flow, platforms, and current release constraint.",
+    output: "A scoped mobile delivery with acceptance checks, integration boundaries, and handover notes.",
+    done: "The flow runs on the agreed platform, checks pass, and your team can operate the build.",
+    faq: [
+      { question: "Can you improve an existing Flutter app?", answer: "Yes. Share the current codebase, the flow that needs work, and the release constraint. I can scope a feature, an SDK or API integration, or a focused audit before recommending a wider change." },
+      { question: "How is a Flutter project scoped and priced?", answer: "I review the requirements or existing app first. Deliverables, acceptance checks, exclusions, and a quote are agreed in writing before implementation. A small feature and a new app need different scopes; there is no standard price or timeline." },
+      { question: "Can you help prepare an iOS or Android release?", answer: "Release-readiness work can cover builds, platform behavior, store requirements, and handover within the agreed scope. Your team retains its store accounts and signing access. Store approval remains the platform's decision." },
+      { question: "Who will work on the app?", answer: "You work directly with Mohamed Anas Fikhi, GWHYYY. The case studies distinguish my own products and SDKs from team contributions such as Gathr and Rollee, so you can assess the relevant work before an inquiry." },
+    ],
   },
-  "integrations-infrastructure": {
-    "title": "API, MCP & SDK Integration Services",
-    "h1": "Connect your product to more customers and tools",
-    "intro": "Start with one integration.",
-    "inputs": "API docs, authorized test access and target workflow.",
-    "output": "Authenticated integration, tests and usage documentation.",
-    "done": "The agreed workflow and failure cases pass."
+  "ai-solutions": {
+    title: "AI Integration & MCP Development Services",
+    description: "Add LLM features, tool calling, or MCP to your product. Work directly with an independent engineer on typed outputs, approval gates, and evaluation.",
+    h1: "AI integration for real product workflows.",
+    intro: "Start with one defined workflow and representative examples, not a platform rewrite or model-training project.",
+    inputs: "One workflow, sample inputs and outputs, the current stack, and decisions that must stay human-approved.",
+    output: "A working feature with typed outputs, permissions, an evaluation set, and a safe failure path.",
+    done: "Output quality clears the agreed checks, consequential actions need approval, and fallbacks are documented.",
+    faq: [
+      { question: "Can you add AI to our existing product?", answer: "Yes. Start with one workflow, representative inputs and expected outputs, and the current application or backend. I scope the integration around that boundary rather than assuming a rewrite or a new model-training project." },
+      { question: "How do you check whether an AI feature is ready?", answer: "We agree on representative examples, output checks, failure handling, and decisions that require human approval. The deliverable includes an evaluation set and documented limits. Model output is not treated as an accuracy or security guarantee." },
+      { question: "Can you build an MCP integration or a tool-calling workflow?", answer: "Yes, when the tools and allowed actions are defined. The scope covers the connection to the existing system, input and output contracts, permission boundaries, and approval for consequential actions. Reqistry's MCP case study shows relevant public work." },
+      { question: "What do you need to quote an AI integration?", answer: "Send the workflow, a few synthetic or non-sensitive examples, the current stack, and what a person must approve. I review feasibility and agree on a written scope and quote. Discovery or a bounded prototype may be the first engagement when quality requirements are still unclear." },
+    ],
   },
-  "ai-engineering": {
-    "title": "Business Automation & AI Implementation",
-    "h1": "Automate repetitive business work",
-    "intro": "Start with one measurable workflow.",
-    "inputs": "Current steps, sample inputs and decisions that stay human.",
-    "output": "Working automation, validation, logs and approval points.",
-    "done": "Agreed representative examples pass and exceptions are handled."
-  },
-  "existing-product-development": {
-    "title": "AI App Rescue, Flutter Fixes & Launch Support",
-    "h1": "Fix and launch your unfinished application",
-    "intro": "Start with evidence, not a rewrite.",
-    "inputs": "Symptoms, authorized code or test build and desired outcome.",
-    "output": "Prioritized diagnosis and separately scoped remediation.",
-    "done": "Agreed fixes pass reproduction and regression checks."
-  },
-  "business-intelligence": {
-    "title": "Business Research & Market Intelligence",
-    "h1": "Make decisions with verified information",
-    "intro": "Start with one decision or research question.",
-    "inputs": "Question, geography, market, source constraints and desired format.",
-    "output": "Dated, sourced report or structured dataset.",
-    "done": "Agreed coverage is documented; uncertainty is explicit."
-  },
-  "delivery-partner": {
-    "title": "White-label Agency & Founder Delivery Partner",
-    "h1": "Add dependable execution capacity",
-    "intro": "Start with a bounded pilot or backlog.",
-    "inputs": "Work type, access, deadlines and communication expectations.",
-    "output": "Written scope, deliverables and capacity agreement.",
-    "done": "Pilot meets acceptance criteria and handover is complete."
-  },
-  "freedom-tech": {
-    title: "Nostr, Marmot, Lightning & Bitcoin Integration Services",
-    h1: "Build on open protocols.",
-    intro: "Start with one protocol integration or compatibility requirement.",
-    inputs: "Target protocols and versions, supported platforms, authorized sandbox and acceptance tests.",
-    output: "Scoped implementation, reproducible compatibility tests and handover with known limitations.",
-    done: "Agreed test vectors and integration flows pass; signing, payment and permission boundaries are documented."
-  }
 };
 
 export const revalidate = 300;
@@ -75,12 +49,14 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!service) return {};
   const pageSeo = SERVICE_SEO[service.slug];
   const url = `${seo.url}/services/${service.slug}`;
+  const description = pageSeo?.description ?? service.summary;
+  const title = pageSeo?.title ?? `${service.title} services`;
   return {
-    title: pageSeo?.title ?? `${service.title} services`,
-    description: service.summary,
+    title,
+    description,
     alternates: { canonical: url },
-    openGraph: { url, title: `${service.title} — ${copy.brand.name}`, description: service.summary, images: [{ url: "/opengraph-image", width: 1200, height: 630 }] },
-    twitter: { card: "summary_large_image", title: `${service.title} — ${copy.brand.name}`, description: service.summary, images: ["/opengraph-image"] },
+    openGraph: { url, title: `${title} | ${copy.brand.name}`, description, images: [{ url: "/opengraph-image", width: 1200, height: 630 }] },
+    twitter: { card: "summary_large_image", title: `${title} | ${copy.brand.name}`, description, images: ["/opengraph-image"] },
   };
 }
 
@@ -149,10 +125,15 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
         <aside className="lg:sticky lg:top-24 lg:self-start">
           <p className="label text-muted">Good fit if</p>
           <ul className="mt-4 border-t border-line">
-            {service.fit.map((item) => (
+            {service.fit.filter((item) => !/^Not a fit/i.test(item)).map((item) => (
               <li key={item} className="border-b border-line py-4 text-sm leading-6">{item}</li>
             ))}
           </ul>
+          {service.fit.some((item) => /^Not a fit/i.test(item)) && (
+            <p className="mt-4 border-l-2 border-line pl-3 text-xs leading-5 text-muted">
+              {service.fit.find((item) => /^Not a fit/i.test(item))}
+            </p>
+          )}
           <p className="label mt-8 text-muted">Related work</p>
           <ul className="mt-4 grid gap-2 text-sm">
             {projects.map((project) => (
@@ -207,6 +188,45 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
             <p className="mt-4 text-xs leading-5 text-muted">Examples describe the shape of the work, not past client engagements.</p>
           </section>
 
+          {service.engagements && service.engagements.length > 0 && (
+            <section className="mt-12" aria-labelledby="engagements-title">
+              <h2 id="engagements-title" className="text-2xl font-semibold tracking-[-.04em]">Engagement shapes</h2>
+              <p className="mt-2 text-sm leading-6 text-muted">Starting points, not fixed packages. Every engagement is scoped and quoted case by case; no fixed prices or delivery dates are published here.</p>
+              <div className="mt-5 grid gap-5 border-t border-line pt-5">
+                {service.engagements.map((engagement) => (
+                  <article key={engagement.title} className="border-b border-line pb-5">
+                    <h3 className="text-lg font-medium tracking-[-.03em]">{engagement.title}</h3>
+                    <p className="mt-2 max-w-2xl text-sm leading-6 text-muted">{engagement.summary}</p>
+                    <div className="mt-3 grid gap-3 sm:grid-cols-2">
+                      <div>
+                        <p className="label text-muted">Includes</p>
+                        <ul className="mt-2 space-y-1 text-sm leading-6">
+                          {engagement.includes.map((item) => <li key={item}>· {item}</li>)}
+                        </ul>
+                      </div>
+                      <div>
+                        <p className="label text-muted">Outside this shape</p>
+                        <ul className="mt-2 space-y-1 text-sm leading-6 text-muted">
+                          {engagement.notIncluded.map((item) => <li key={item}>· {item}</li>)}
+                        </ul>
+                      </div>
+                    </div>
+                    <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+                      {engagement.proofSlug && (
+                        <Link href={`/work/${engagement.proofSlug}`} className="link-arrow inline-flex items-center gap-1 font-medium">
+                          Proof: {projects.find((project) => project.slug === engagement.proofSlug)?.name ?? engagement.proofSlug} <span aria-hidden="true">→</span>
+                        </Link>
+                      )}
+                      <Link href={`/contact?service=${service.slug}${engagement.proofSlug ? `&from=${engagement.proofSlug}` : ""}`} className="underline underline-offset-2 hover:text-forest">
+                        Discuss this shape
+                      </Link>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </section>
+          )}
+
           {projects.length > 0 && (
             <section className="mt-12" aria-labelledby="related-title">
               <h2 id="related-title" className="text-2xl font-semibold tracking-[-.04em]">Related case studies</h2>
@@ -228,6 +248,20 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
                     </Link>
                   );
                 })}
+              </div>
+            </section>
+          )}
+
+          {pageSeo && (
+            <section className="mt-12 border-t border-line pt-8" aria-labelledby="buying-questions-title">
+              <h2 id="buying-questions-title" className="text-2xl font-semibold tracking-[-.04em]">Before you start</h2>
+              <div className="mt-5 divide-y divide-line border-y border-line">
+                {pageSeo.faq.map((entry) => (
+                  <details key={entry.question}>
+                    <summary className="min-h-12 cursor-pointer py-4 text-sm font-medium">{entry.question}</summary>
+                    <p className="prose-measure pb-5 text-sm leading-7 text-muted">{entry.answer}</p>
+                  </details>
+                ))}
               </div>
             </section>
           )}

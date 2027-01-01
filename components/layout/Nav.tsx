@@ -8,6 +8,7 @@ type NavCopy = {
   links: { label: string; href: string }[];
   primaryCta: string;
   secondaryCta: string;
+  resumeLabel?: string;
 };
 
 export default function Nav({ copy, brand, github }: { copy: NavCopy; brand: { name: string }; github: string }) {
@@ -49,6 +50,13 @@ export default function Nav({ copy, brand, github }: { copy: NavCopy; brand: { n
               );
             })}
           </nav>
+          <Link
+            href="/resume"
+            aria-current={pathname === "/resume" ? "page" : undefined}
+            className={`inline-flex min-h-11 items-center text-sm transition-colors ${pathname === "/resume" ? "text-ink" : "text-muted hover:text-ink"}`}
+          >
+            {copy.resumeLabel ?? "Résumé"}
+          </Link>
           <a href={github} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-1 text-sm hover:text-forest">
             GitHub <span aria-hidden="true">↗</span><span className="sr-only"> (opens in a new tab)</span>
           </a>
@@ -83,6 +91,10 @@ export default function Nav({ copy, brand, github }: { copy: NavCopy; brand: { n
                 <span className="label text-muted">0{copy.links.indexOf(link) + 1}</span>
               </Link>
             ))}
+            <Link href="/resume" onClick={() => setOpen(false)} className="flex min-h-16 items-center justify-between py-4 text-2xl tracking-[-.04em]">
+              {copy.resumeLabel ?? "Résumé"}
+              <span className="label text-muted">0{copy.links.length + 1}</span>
+            </Link>
             <a href={github} target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)} className="flex min-h-16 items-center justify-between py-4 text-2xl tracking-[-.04em]">
               GitHub <span aria-hidden="true">↗</span><span className="sr-only"> (opens in a new tab)</span>
             </a>

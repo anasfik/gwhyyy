@@ -8,93 +8,95 @@ Casablanca, Morocco · Working remotely worldwide
 
 ## Summary
 
-I work directly with founders, businesses and agencies to build products, automate workflows, fix unfinished software and turn information into useful decisions. My engineering foundation includes Flutter and Dart, mobile applications, SDKs, backend systems, APIs and AI integrations. Selected work includes an API intelligence platform, an offline Android APK inspection tool and published developer packages.
+Mobile Developer & AI Solutions Engineer building production Flutter apps for iOS and Android and practical AI features for real product workflows. I build production Flutter mobile apps, SDK and API integrations, and bounded AI features such as tool calling, MCP, retrieval, and human-approved workflows. Supporting work is in TypeScript, Node.js, APIs, and delivery only where the product needs it.
+
+I am based in Casablanca and work remotely worldwide, directly with product teams. Recent public work includes Reqistry, an API catalog with an Android app, web, and MCP access; FlutterGuard, an Android APK inspection app with a shared CLI engine and SARIF output; and community Dart and Flutter SDKs for OpenAI-compatible APIs and Replicate.
 
 ## Core expertise
 
-- **Languages:** TypeScript, JavaScript, Dart, SQL
-- **AI:** LLM APIs, tool calling, structured outputs, retrieval, embeddings
-- **Application:** Node.js, Fastify, Next.js, React, Flutter
-- **Data:** PostgreSQL, Prisma, SQLite, Redis, Firebase
-- **Delivery:** Docker, Linux, VPS deployment, CI/CD, monitoring
-- **Protocols:** REST, WebSockets, MCP, Nostr, SDK design
+- **Mobile:** Flutter, Dart, iOS, Android, Kotlin native integrations, state management, offline-first storage, Flutter testing & CI
+- **AI Solutions:** LLM APIs, streaming responses, tool calling, MCP, structured outputs, retrieval, evaluation & guardrails
+- **Supporting engineering:** TypeScript, Node.js, PostgreSQL, SQLite, Redis, REST APIs, WebSockets, Docker & Linux
+- **Delivery:** CI/CD, release checks, monitoring, technical documentation
 
 ## Selected work
 
 ### Reqistry — Product owner and engineer
 
-An API catalog with health and trust evidence, built for developers choosing integrations and agents working through MCP. I own the Next.js catalog, the Fastify API on PostgreSQL with Redis caching, the BullMQ worker that collects health and metadata evidence, and the MCP tools exposed over the same data.
+Helps developers and AI agents find, compare, and trust APIs through one shared catalog, with an Android app and MCP access to the same evidence.
 
-Stack: TypeScript, Fastify, Next.js, PostgreSQL, Prisma, Redis, BullMQ, MCP, Flutter
+Stack: TypeScript, Next.js, Fastify, PostgreSQL, Prisma, Redis, BullMQ, MCP, Flutter
 [Case study](https://gwhyyy.com/work/reqistry) · [Live](https://reqistry.dev)
 
-### FlutterGuard — Product owner and engineer
+### Gathr — Flutter developer (team role)
 
-An Android app and source-built CLI for inspecting Flutter APKs, powered by a shared engine that separates confirmed artifact facts from leads worth checking. I built the Kotlin and Jetpack Compose app, the shared JVM inspection engine, the confidence and redaction model, and the JSON/SARIF output used in CI.
-
-Stack: Kotlin, Jetpack Compose, Android, JVM, static analysis, SARIF
-[Case study](https://gwhyyy.com/work/flutterguard) · [Live](https://flutterguard.dev) · [Source](https://github.com/anasfik/FlutterGuard)
-
-### Dart OpenAI — Creator and maintainer
-
-A typed Dart and Flutter client for the OpenAI API and compatible providers. I designed the public API and typed models, and implemented streaming, tool calling, and multi-provider support across the major API surfaces.
-
-Stack: Dart, Flutter, OpenAI API, SDK design, open source
-[Case study](https://gwhyyy.com/work/dart-openai) · [Package](https://pub.dev/packages/dart_openai) · [Source](https://github.com/anasfik/openai)
-
-### Gathr — Software engineer / Flutter developer
-
-A shipped social product for community fundraising and impact, built with Flutter and an event-driven backend. I built and shipped the production mobile application for iOS and Android.
+A production Flutter mobile app for community fundraising and impact, worked on as part of the Gathr team (Dec 2023 – Sep 2025).
 
 Stack: Flutter, Dart, Nostr, Node.js, Firebase, Linux
 [Case study](https://gwhyyy.com/work/gathr) · [Live](https://gathr.gives)
 
-### Rollee Connect SDK — Flutter SDK engineer
+### Dart OpenAI — Independent creator and maintainer (unofficial)
 
-A Flutter SDK that gives product teams a typed integration surface for Rollee's employment and income data. I worked on the SDK engineering, the public integration API design, and the developer documentation.
+A typed Dart and Flutter SDK for OpenAI-compatible APIs, maintained independently. Not affiliated with or endorsed by OpenAI.
 
-Stack: Flutter, Dart, REST APIs, SDK design, fintech
-[Case study](https://gwhyyy.com/work/rollee-connect) · [Package](https://pub.dev/packages/getrollee_flutter_sdk)
+Stack: Dart, Flutter, LLM APIs, streaming, tool calling, SDK design
+[Case study](https://gwhyyy.com/work/dart-openai) · [Package](https://pub.dev/packages/dart_openai) · [Source](https://github.com/anasfik/openai)
 
-### Dart Nostr — Creator and maintainer
+### Replicate Dart — Independent maintainer (community SDK)
 
-A pure-Dart Nostr SDK covering relay transport, event signing, typed subscriptions, encryption, zaps, and media. I implemented the relay and subscription primitives, signing and NIP-44 encryption, and the typed interfaces for application developers.
+Revived the unofficial community Replicate SDK against the current official API: typed predictions, polling and SSE streaming, cancellation, models, deployments, training, and files. [Version 2.0.0 is published](https://pub.dev/packages/replicate/versions/2.0.0). No production adoption is claimed.
 
-Stack: Dart, Nostr, WebSockets, cryptography, protocol design
-[Case study](https://gwhyyy.com/work/dart-nostr) · [Package](https://pub.dev/packages/dart_nostr) · [Source](https://github.com/anasfik/nostr)
+Stack: Dart, HTTP, SSE, OpenAPI, mock testing
+[Case study](https://gwhyyy.com/work/replicate-dart) · [Source](https://github.com/anasfik/replicate)
+
+### FlutterGuard — Product owner and engineer
+
+An Android app and source-built CLI for inspecting Flutter APKs, powered by a shared engine that separates confirmed artifact facts from leads worth checking. Static artifact inspection only; no runtime certification or malware-free guarantee is claimed.
+
+Stack: Kotlin, Jetpack Compose, Android, JVM, static analysis, SARIF
+[Case study](https://gwhyyy.com/work/flutterguard) · [Live](https://flutterguard.dev) · [Source](https://github.com/anasfik/FlutterGuard)
+
+### Team contributions, published apps, and prototypes
+
+- **Rollee Connect SDK** — Flutter SDK engineer (team role), Jul – Aug 2023. Worked on the Flutter SDK connecting apps to Rollee's data API. [Case study](https://gwhyyy.com/work/rollee-connect) · [Package](https://pub.dev/packages/getrollee_flutter_sdk)
+- **Sandouk** — Independent developer; published on Google Play as an offline-first Android ledger with no accounts or ads. Internal implementation is not asserted. [Case study](https://gwhyyy.com/work/sandouk)
+- **Flutter Copilot** — Open-source prototype exploring semantic UI control for AI agents, without screenshot automation or production adoption claims. [Case study](https://gwhyyy.com/work/flutter-copilot) · [Source](https://github.com/anasfik/flutter_copilot)
+- **Dart Nostr** — Published `dart_nostr` SDK with an MIT-licensed source repository. Publication does not imply an ongoing support commitment. [Case study](https://gwhyyy.com/work/dart-nostr) · [Package](https://pub.dev/packages/dart_nostr) · [Source](https://github.com/anasfik/nostr)
+- **NostrMind** — Public prototype: a config-driven Nostr monitor with an AI relevance gate, SQLite insight storage, and optional throttled DM alerts. No recognized repository license was found; reuse permission is not implied. [Case study](https://gwhyyy.com/work/nostr-mind) · [Source](https://github.com/anasfik/NostrMind)
 
 ## Experience
 
-### Software Engineer / Flutter Developer — Gathr (Remote, 12/2023 – 09/2025)
+### Gathr — Software Engineer / Flutter Developer (team role) · Remote · Dec 2023 – Sep 2025
 
-- Built and shipped the production mobile application for iOS and Android
-- Designed event-driven application state for decentralized event data
-- Connected Nostr data, Node.js services, and Firebase in production
-- Managed backend services, cloud infrastructure, and Linux deployment
+- Worked on a production Flutter mobile app for community fundraising and impact, including event-driven state and service integrations
+- Built with Flutter, Dart, Nostr, Node.js, and Firebase; supported Linux deployment
 
-Stack: Flutter, Nostr, Node.js, Firebase, Linux, Git · [gathr.gives](https://gathr.gives)
+Stack: Flutter, Dart, Nostr, Node.js, Firebase, Linux · [gathr.gives](https://gathr.gives)
 
-### Flutter SDK Engineer — Rollee (Remote, 07/2023 – 08/2023)
+### Rollee — Flutter SDK Engineer (team role) · Remote · Jul 2023 – Aug 2023
 
-- Worked on delivery of the Rollee Connect Flutter SDK
-- Designed the public integration API around typed data flow and an explicit authentication and session path
-- Wrote developer-facing integration documentation and examples
-- Supported the production handoff of the published package
+- Built and documented the Rollee Connect Flutter SDK for typed employment and income data integration
 
-Stack: Flutter, Dart, REST APIs, SDK design · [pub.dev](https://pub.dev/packages/getrollee_flutter_sdk)
+Stack: Flutter, Dart, REST, SDK · [pub.dev](https://pub.dev/packages/getrollee_flutter_sdk)
 
 ## Services for clients and teams
 
-Available for selected projects: remote contract work covering product builds, integrations, AI features, backend systems, SDKs, Flutter development, and focused improvements to existing products.
+Available for selected projects in two areas:
 
-- **Product engineering:** SaaS, web and mobile applications, MVPs, and product features, built end to end and prepared for production.
-- **Integrations & infrastructure:** APIs, SDKs, backend services, MCP, realtime systems, and automation that make products connect and keep running.
-- **AI engineering:** LLM integrations, AI product features, agents, and the infrastructure that keeps model behaviour reliable.
-- **Existing product development:** Debugging, modernization, new features, and ongoing engineering for products that are already in use.
+- **Mobile Development:** Production Flutter apps for iOS and Android, plus SDK and API integrations, release checks, and improvements to existing mobile codebases.
+  - Mobile MVP or feature sprint
+  - Flutter app audit and release-readiness pass
+  - SDK, API, or MCP integration
+- **AI Solutions:** Practical AI features built into real products: typed LLM integration, tool calling, MCP, retrieval, human-approved workflows, and bounded evaluation.
+  - AI workflow discovery and prototype
+  - Integrate AI into a shipped product
+  - Bounded agent or MCP workflow
+
+Not a fit: generic brochure websites, standalone backend/infrastructure consulting, open-ended maintenance with no target outcome, or hype AI claims.
 
 ## How working together looks
 
-A short conversation about the problem and what done looks like, followed by an agreed written scope. Work proceeds through delivery, verification and handover; fees, milestones and support are agreed for each engagement.
+A short conversation about the problem and what done looks like. Then a written scope with deliverables and a case-by-case quote, agreed before work starts. I build in verifiable increments you can try as they land, and hand over working software with documentation your team can operate and extend without me.
 
 ## Contact
 

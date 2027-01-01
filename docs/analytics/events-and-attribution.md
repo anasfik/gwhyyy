@@ -20,6 +20,7 @@ Every new `page_views` and `events` row carries `product` and `environment`.
 | `resume_view`, `service_view:<slug>`, `outbound:<hostname>` | `PageTracker` | Navigation to resume, service page, or an external host. |
 | explicit `data-track` value | `PageTracker` | Value supplied by a page element (`project_external:<slug>`, `service_cta:<slug>`, etc.). |
 | `inquiry_start` | `ContactForm` | First edit in a contact form session. |
+| `inquiry_service:mobile-development`, `inquiry_service:ai-solutions`, `inquiry_service:not-sure` | `ContactForm` | Initial preselected service on first edit, or an explicit service change. Only configured service IDs; no form text. |
 | `inquiry_submit` | `ContactForm` | A submit attempt; repeated on retry. |
 | `inquiry_submitted` | `/api/contact` server | One accepted new inquiry; written once after the contact row is persisted. |
 | `inquiry_duplicate` | `/api/contact` server | Retry using an already stored `submissionId`. |
@@ -37,6 +38,14 @@ Every new `page_views` and `events` row carries `product` and `environment`.
 Counts are different units (page views, clicks, events, one event per accepted inquiry), not a deduplicated user cohort. A count below 20 is directional only; the dashboard does not break a funnel down by entry page or source when a group is that small. The window defaults to 30 days and accepts 7, 30, or 90; any other value becomes 30.
 
 Success-event correspondence: `/api/contact` writes `inquiry_submitted` once only on the new-inquiry path, never for a duplicate or failed validation. Duplicate retries write `inquiry_duplicate`, so a single accepted contact cannot produce two success events. Unit tests cover the outcome names and the funnel filters; a local isolated-database request test verifies the route behavior.
+
+## Two-pillar reporting (#35; compatible with #2/#5/#6/#9)
+
+The same API returns `serviceInquiries` for the selected 7/30/90-day window. Each row contains only a canonical service ID, label, accepted inquiry count, and count currently marked `qualified`. Archived inquiries are excluded. Existing legacy service IDs map through `normalizeContactService`; unrecognized historical values join “Not sure yet.” No historical row is rewritten for reporting.
+
+The dashboard shows these counts separately from selection, `case_cta:<slug>`, `project_inquiry:<slug>`, `service_inquiry:<slug>` and `resume_view` intent events. A résumé click is not a client lead. A qualified count requires the owner’s pipeline classification, not a browser event. The existing server-confirmed event remains unchanged, so the new selection event does not double-count accepted inquiries.
+
+These are rolling counts, not a cohort conversion rate. Qualification can happen after submission, selections can repeat, and there is no reliable per-person denominator. Do not infer a niche conversion improvement from small counts. Compare equal closed pre/post windows only after enough real production observations exist; no pre/post lift or search volume is claimed at launch. Synthetic journeys run only against isolated/staging data, never the production contact endpoint.
 
 ## Internal and test traffic filtering
 

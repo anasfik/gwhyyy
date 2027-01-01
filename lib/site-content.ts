@@ -1,5 +1,7 @@
 import { getDb } from "./db";
 import { defaultSiteContent, type SiteConfig } from "../config/site";
+import { migrateSiteContent } from "./content-migrations";
+import { SERVICE_IDS, CONTACT_SERVICE_OPTIONS } from "./service-taxonomy";
 import { refreshPublicCopy } from "./public-copy";
 
 type ContentRow = { document: string; version: number; updated_at: string };
@@ -56,27 +58,7 @@ export function getSiteContentRecord(): SiteContentRecord {
     const stored = readDocument(row);
     if (stored?.schemaVersion === defaultSiteContent.schemaVersion) return rowToRecord(row);
     db.prepare("INSERT INTO site_content_revisions (version, document) VALUES (?, ?)").run(row.version, row.document);
-    // Version 6 adds Freedom Tech to v5 without replacing dashboard edits; v4 migrates the full positioning.
-    const previous = stored?.schemaVersion === 4
-      ? withDefaults(stored, defaultSiteContent) as SiteConfig : null;
-    const v5 = stored?.schemaVersion === 5
-      ? withDefaults(stored, defaultSiteContent) as SiteConfig : null;
-    const next = v5 ? {
-      ...v5,
-      schemaVersion: defaultSiteContent.schemaVersion,
-      capabilities: [...v5.capabilities, ...defaultSiteContent.capabilities.filter(item => item.slug === "freedom-tech" && !v5.capabilities.some(existing => existing.slug === item.slug))],
-      serviceOptions: [...v5.serviceOptions, ...defaultSiteContent.serviceOptions.filter(item => item.slug === "freedom-tech" && !v5.serviceOptions.some(existing => existing.slug === item.slug))],
-    } : previous ? {
-      ...previous,
-      schemaVersion: defaultSiteContent.schemaVersion,
-      seo: { ...previous.seo, title: defaultSiteContent.seo.title, description: defaultSiteContent.seo.description, keywords: defaultSiteContent.seo.keywords },
-      personal: { ...previous.personal, title: defaultSiteContent.personal.title, headline: defaultSiteContent.personal.headline, summary: defaultSiteContent.personal.summary, bio: defaultSiteContent.personal.bio },
-      availability: { ...previous.availability, engagement: defaultSiteContent.availability.engagement },
-      capabilities: defaultSiteContent.capabilities,
-      serviceOptions: defaultSiteContent.serviceOptions,
-      problems: defaultSiteContent.problems,
-      copy: { ...previous.copy, brand: defaultSiteContent.copy.brand, nav: defaultSiteContent.copy.nav, hero: defaultSiteContent.copy.hero, services: defaultSiteContent.copy.services, servicesPage: defaultSiteContent.copy.servicesPage, about: defaultSiteContent.copy.about, contact: defaultSiteContent.copy.contact, footer: defaultSiteContent.copy.footer, structured: defaultSiteContent.copy.structured, social: defaultSiteContent.copy.social },
-    } : defaultSiteContent;
+    const next = migrateSiteContent(stored).content;
     db.prepare("UPDATE site_content SET document = ?, version = version + 1, updated_at = datetime('now') WHERE id = 1").run(JSON.stringify(next));
     return rowToRecord(select.get() as ContentRow);
   }).immediate();
@@ -105,8 +87,17 @@ export function validateSiteContent(value: unknown): string[] {
     if (slugs.has(project.slug)) errors.push(`Duplicate project slug: ${project.slug}`);
     slugs.add(project.slug);
     if (!project.name?.trim() || !project.summary?.trim()) errors.push(`Project ${project.slug || "without slug"} needs name and summary`);
+    for (const service of project.services ?? []) {
+      if (!(SERVICE_IDS as readonly string[]).includes(service) && service !== "freedom-tech") errors.push(`Project ${project.slug || "without slug"} uses unknown service: ${service}`);
+    }
     if (!URL.canParse(project.link) || !["http:", "https:"].includes(new URL(project.link).protocol)) errors.push(`Invalid project URL: ${project.slug}`);
   }
+  const serviceSlugs = Array.isArray(content.capabilities) ? content.capabilities.map((service) => service.slug) : [];
+  const requiredServices = [...new Set([...SERVICE_IDS, "freedom-tech"])];
+  if (serviceSlugs.length !== requiredServices.length || new Set(serviceSlugs).size !== requiredServices.length || requiredServices.some((slug) => !serviceSlugs.includes(slug))) errors.push(`Services must be exactly: ${requiredServices.join(", ")}`);
+  const optionSlugs = Array.isArray(content.serviceOptions) ? content.serviceOptions.map((option) => option.slug) : [];
+  const requiredOptions = [...new Set([...CONTACT_SERVICE_OPTIONS.map((option) => option.slug), "freedom-tech"])];
+  if (optionSlugs.length !== requiredOptions.length || new Set(optionSlugs).size !== requiredOptions.length || requiredOptions.some((slug) => !optionSlugs.includes(slug))) errors.push(`Contact service options must be: ${requiredOptions.join(", ")}`);
   if (JSON.stringify(value).length > 500_000) errors.push("Content exceeds 500 KB");
   if (!content.copy?.nav?.links?.length) errors.push("Navigation needs at least one link");
   if (!content.copy?.hero?.title?.trim()) errors.push("Hero title is required");
@@ -136,5 +127,5 @@ export function restoreSiteContentRevision(id: number, expectedVersion: number) 
   const db = getDb();
   const revision = db.prepare("SELECT document FROM site_content_revisions WHERE id = ?").get(id) as { document: string } | undefined;
   if (!revision) return { ok: false as const, status: 404, errors: ["Revision not found"] };
-  return saveSiteContent(JSON.parse(revision.document) as SiteConfig, expectedVersion);
+  return saveSiteContent(migrateSiteContent(JSON.parse(revision.document)).content, expectedVersion);
 }

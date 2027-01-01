@@ -4,16 +4,19 @@ import PrintButton from "@/components/portfolio/PrintButton";
 import { publicDocuments } from "@/config/documents";
 import { getProjects, getSiteContent } from "@/lib/site-content";
 
-export const revalidate = 300;
+export const dynamic = "force-dynamic";
 
 export function generateMetadata(): Metadata {
   const { personal, seo } = getSiteContent();
-  const title = `${personal.name} | Engineering resume`;
+  const description = `Engineering résumé for ${personal.name}: Flutter and Dart SDKs, AI and API integrations, and production software delivery.`;
+  const title = `Engineering résumé | ${personal.name}`;
+  const images = [{ url: "/opengraph-image", width: 1200, height: 630 }];
   return {
     title,
-    description: `Resume of ${personal.name}, ${personal.title}.`,
+    description,
     alternates: { canonical: `${seo.url}/resume` },
-    openGraph: { url: `${seo.url}/resume`, title, description: `Resume of ${personal.name}, ${personal.title}.` },
+    openGraph: { url: `${seo.url}/resume`, title, description, images },
+    twitter: { card: "summary_large_image", title, description, images, creator: seo.twitterHandle },
   };
 }
 

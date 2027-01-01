@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { isAdminAuthorized } from "@/lib/admin-auth";
-import { buildFunnel, countLiveContacts, contactRatePer100, normalizeWindowDays } from "@/lib/analytics";
+import { buildFunnel, buildServiceInquiries, countLiveContacts, contactRatePer100, normalizeWindowDays } from "@/lib/analytics";
 import { getDb } from "@/lib/db";
 
 type CountRow = { c: number };
@@ -76,5 +76,6 @@ export async function GET(req: NextRequest) {
     topEvents,
     windowDays,
     funnel: buildFunnel(db, windowDays),
+    serviceInquiries: buildServiceInquiries(db, windowDays),
   });
 }
