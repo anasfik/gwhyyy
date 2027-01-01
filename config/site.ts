@@ -56,13 +56,13 @@ export type Metric = {
 };
 
 const siteConfig = {
-  schemaVersion: 4,
+  schemaVersion: 5,
   seo: {
     url: "https://gwhyyy.com",
-    title: "Mohamed Anas Fikhi — Software Engineer for Products, APIs & AI",
+    title: "GWHYYY — Independent Product & AI Execution Partner",
     titleTemplate: "%s | GWHYYY",
     description:
-      "Independent engineer who builds and ships SaaS products, mobile apps, API integrations, SDKs and AI features, working directly with founders and product teams, remotely worldwide.",
+      "Product delivery, business automation, app rescue, API and AI integrations, research and delivery partnerships for founders, businesses and agencies.",
     keywords: [
       "Mohamed Anas Fikhi",
       "GWHYYY",
@@ -81,12 +81,12 @@ const siteConfig = {
   personal: {
     name: "Mohamed Anas Fikhi",
     handle: "GWHYYY",
-    title: "Independent Software Engineer & Product Builder",
-    headline: "AI-supercharged engineer who actually ships.",
+    title: "Independent Product & AI Execution Partner",
+    headline: "Bring me a problem. I’ll build the solution.",
     summary:
-      "I build and ship SaaS products, mobile apps, integrations, SDKs and AI features for startups and product teams.",
+      "I help founders, businesses and agencies build, automate, fix and discover — with clear scope and direct ownership.",
     bio:
-      "I am an independent software engineer and product builder based in Casablanca, working remotely worldwide. I build and ship SaaS products, mobile apps, integrations, SDKs and AI features for startups and product teams. My specializations are Flutter and Dart, backend systems and APIs, and developer tooling.",
+      "GWHYYY is my independent practice for product delivery, automation, integration, remediation and research. I work directly with founders, businesses and agencies worldwide, with a foundation in Flutter, Dart, backend systems and production engineering.",
     email: "work@gwhyyy.com",
     phone: "+212760386573",
     location: "Casablanca, Morocco",
@@ -96,7 +96,7 @@ const siteConfig = {
     available: true,
     label: "Available for selected projects",
     engagement:
-      "Remote contract work: product builds, integrations, AI features, backend systems, SDKs, Flutter development, and focused improvements to existing products.",
+      "Selected projects, fixed-price sprints, remote engineering contracts and ongoing agency or founder partnerships.",
   },
   links: {
     github: "https://github.com/anasfik",
@@ -702,125 +702,166 @@ const siteConfig = {
   ] satisfies Project[],
   capabilities: [
     {
-      slug: "product-engineering",
-      title: "Product engineering",
-      summary:
-        "SaaS, web and mobile applications, MVPs, and product features, built end to end and prepared for production.",
-      detail: [
-        "I build products from the data model up: backend APIs, application logic, authentication, permissions, background jobs, and the web or mobile interface that uses them. I work in Flutter and Dart when mobile is the right surface, and in TypeScript and Next.js when the product lives on the web.",
-        "The goal is a product that can be used, deployed, and extended. Architecture earns its complexity; everything else gets the smallest reliable implementation.",
+      "slug": "existing-product-development",
+      "title": "Fix & launch",
+      "summary": "Turn broken, unfinished or AI-built applications into usable releases.",
+      "detail": [
+        "Bring a reproducible problem and authorized access. I identify blockers and deliver agreed fixes, not a blanket security certification.",
+        "Scoped assessment from $149; repair and launch sprints quoted separately."
       ],
-      outcomes: [
-        "SaaS and web applications",
-        "Flutter applications for iOS and Android",
-        "MVPs and new product builds",
-        "Product features and user flows",
-        "Authentication, permissions, and data",
-        "Deployment and production handover",
+      "outcomes": [
+        "Prioritized evidence and diagnosis",
+        "Build and deployment fixes",
+        "Regression checks",
+        "Documentation and handover"
       ],
-      examples: [
-        "Build an MVP from requirements to a working release",
-        "Add a substantial feature to an existing product",
-        "Take a prototype to a deployable production build",
-        "Build a cross-platform Flutter client for an existing API",
+      "examples": [
+        "Rescue an AI-built prototype",
+        "Fix a failing Flutter release"
       ],
-      fit: [
-        "You have a product idea that needs a senior engineer to build it.",
-        "You need web and mobile surfaces that share one backend.",
-        "You want one person to own the product from architecture to release.",
+      "fit": [
+        "Your product is stuck or unreliable."
       ],
-      relatedProjects: ["reqistry", "flutterguard", "gathr"],
+      "relatedProjects": [
+        "flutterguard",
+        "reqistry",
+        "dart-nostr"
+      ]
     },
     {
-      slug: "integrations-infrastructure",
-      title: "Integrations & infrastructure",
-      summary:
-        "APIs, SDKs, backend services, MCP, realtime systems, and automation that make products connect and keep running.",
-      detail: [
-        "Most products are a network of services, not a single application. I build the interfaces between them: typed API clients, SDKs, webhooks, synchronization jobs, realtime channels, and the backend services that hold the integration together.",
-        "I also design developer-facing surfaces such as SDKs and MCP servers, where the public contract has to be small, typed, documented, and predictable across failure states.",
+      "slug": "ai-engineering",
+      "title": "Business automation & AI",
+      "summary": "Reduce repetitive operations and connect the tools your business already uses.",
+      "detail": [
+        "Map one workflow, measure the baseline and deliver a small reliable improvement. AI is optional; sensitive decisions stay human-approved.",
+        "Focused implementation from $500."
       ],
-      outcomes: [
-        "Backend APIs and service design",
-        "Dart and Flutter SDKs, typed API clients",
-        "Third-party API integration and synchronization",
-        "Webhooks, queues, and background processing",
-        "MCP servers and agent-facing APIs",
-        "Realtime systems and developer tooling",
+      "outcomes": [
+        "Process mapping",
+        "Inbox and document workflows",
+        "CRM and reporting integrations",
+        "Validation, logs and fallback"
       ],
-      examples: [
-        "Connect a product to several external APIs reliably",
-        "Publish an SDK for an existing service",
-        "Repair an integration that silently drops records",
-        "Build an MCP server that exposes a catalog to agents",
+      "examples": [
+        "Turn inquiries into reviewed CRM records",
+        "Extract and validate invoice data"
       ],
-      fit: [
-        "Other teams need to integrate with your product.",
-        "Data is moving between systems by hand or failing silently.",
-        "You need a developer-facing API or SDK that is safe to adopt.",
+      "fit": [
+        "Your team repeats the same administrative steps."
       ],
-      relatedProjects: ["reqistry", "dart-openai", "rollee-connect", "dart-nostr"],
+      "relatedProjects": [
+        "reqistry",
+        "dart-openai"
+      ]
     },
     {
-      slug: "ai-engineering",
-      title: "AI engineering",
-      summary:
-        "LLM integrations, AI product features, agents, and the infrastructure that keeps model behaviour reliable.",
-      detail: [
-        "AI is useful when it is part of a system, not a demo. I integrate language models into products with explicit boundaries: structured outputs, validated tool calls, retries, permissions, observability, and a clear path when the model is wrong.",
-        "That includes document processing, retrieval and search, classification, assistant-style interfaces, and tool-using agents that need to touch real data safely.",
+      "slug": "integrations-infrastructure",
+      "title": "AI, API & SDK integrations",
+      "summary": "Connect products to customers, applications and AI assistants.",
+      "detail": [
+        "Build an authenticated, documented integration with explicit permissions and tests for normal and failure paths.",
+        "Focused integrations from $750."
       ],
-      outcomes: [
-        "LLM API integration and provider abstraction",
-        "AI product features inside existing applications",
-        "Tool-using agents with bounded permissions",
-        "Structured extraction and document workflows",
-        "Retrieval and intelligent search",
-        "Observable latency, cost, and failure behaviour",
+      "outcomes": [
+        "Flutter and Dart SDKs",
+        "API and webhook integration",
+        "MCP servers",
+        "Tests and release support"
       ],
-      examples: [
-        "Add an assistant to an existing SaaS product",
-        "Extract structured data from documents reliably",
-        "Connect a model to internal tools with guardrails",
-        "Replace a manual review queue with a model-assisted one",
+      "examples": [
+        "Deliver a missing Flutter SDK",
+        "Expose an existing SaaS workflow to AI clients"
       ],
-      fit: [
-        "You have a product problem that a model can plausibly help with.",
-        "You need the feature to fail safely, not just demo well.",
-        "You want the AI layer and its surrounding software owned by one engineer.",
+      "fit": [
+        "Customers request a missing integration."
       ],
-      relatedProjects: ["reqistry", "dart-openai"],
+      "relatedProjects": [
+        "reqistry",
+        "dart-openai",
+        "rollee-connect",
+        "dart-nostr"
+      ]
     },
     {
-      slug: "existing-product-development",
-      title: "Existing product development",
-      summary:
-        "Debugging, modernization, new features, and ongoing engineering for products that are already in use.",
-      detail: [
-        "Not every engagement starts with a blank page. A lot of useful work is making an existing system behave: finding the real cause of a bug, modernizing a fragile layer, improving performance, or adding a feature without destabilizing the rest of the product.",
-        "I work inside the codebase and conventions that already exist. A rewrite is a last resort, not a default.",
+      "slug": "product-engineering",
+      "title": "Idea to product",
+      "summary": "Turn an idea into a working web, mobile or internal-tool release.",
+      "detail": [
+        "Agree on the first useful customer journey, then implement and verify the smallest complete release. Flutter remains a core specialty.",
+        "Scoped product delivery from $1,500."
       ],
-      outcomes: [
-        "Bug diagnosis and repair",
-        "Feature development in an existing codebase",
-        "Legacy modernization and refactoring",
-        "Reliability and error-handling improvements",
-        "Performance work",
-        "Ongoing maintenance and deployment support",
+      "outcomes": [
+        "Scope and acceptance checks",
+        "Web and mobile delivery",
+        "Staging and tests",
+        "Handover"
       ],
-      examples: [
-        "Track down a production bug that is hard to reproduce",
-        "Modernize an aging backend or mobile codebase",
-        "Add a feature to an unfamiliar product",
-        "Stabilize a flaky integration or background job",
+      "examples": [
+        "Build a focused MVP",
+        "Deliver a custom business tool"
       ],
-      fit: [
-        "Something in the product is failing or slowing the team down.",
-        "You need a careful engineer to work inside an existing system.",
-        "You want the smallest change that actually fixes the problem.",
+      "fit": [
+        "You need a testable first release."
       ],
-      relatedProjects: ["reqistry", "dart-nostr"],
+      "relatedProjects": [
+        "reqistry",
+        "flutterguard",
+        "gathr"
+      ]
     },
+    {
+      "slug": "business-intelligence",
+      "title": "Business & market intelligence",
+      "summary": "Get sourced research, structured data and monitoring for business decisions.",
+      "detail": [
+        "Define a decision question, collect permitted public evidence, document uncertainty and deliver a report or dataset. No software purchase required.",
+        "Focused research from $300."
+      ],
+      "outcomes": [
+        "Competitor research",
+        "Sourced datasets",
+        "Market and integration mapping",
+        "Change monitoring"
+      ],
+      "examples": [
+        "Compare providers and public pricing",
+        "Map missing integrations in a market"
+      ],
+      "fit": [
+        "You need evidence before committing resources."
+      ],
+      "relatedProjects": [
+        "reqistry"
+      ]
+    },
+    {
+      "slug": "delivery-partner",
+      "title": "On-demand execution partner",
+      "summary": "Additional delivery capacity for agencies, founders and consultants.",
+      "detail": [
+        "Work directly with me on a bounded backlog. White-label arrangements, confidentiality, scope, ownership and communication are agreed in writing.",
+        "Monthly engagements from $750 for agreed capacity."
+      ],
+      "outcomes": [
+        "Defined delivery capacity",
+        "White-label implementation",
+        "Research and product improvements",
+        "Maintenance and handover"
+      ],
+      "examples": [
+        "Handle agency overflow",
+        "Own a founder's defined backlog"
+      ],
+      "fit": [
+        "You have customers or a backlog but lack capacity."
+      ],
+      "relatedProjects": [
+        "reqistry",
+        "gathr",
+        "rollee-connect",
+        "flutterguard"
+      ]
+    }
   ] satisfies Service[],
   stackGroups: [
     { label: "Languages", items: ["TypeScript", "JavaScript", "Dart", "SQL"] },
@@ -885,12 +926,12 @@ const siteConfig = {
     },
   ],
   problems: [
-    "We have users waiting on features that keep slipping.",
-    "Our integration works in demos and breaks with real customer data.",
-    "We want AI in the product, but we do not know where it will actually help.",
-    "Our app works, but every change feels risky.",
-    "Other developers need an SDK or API they can trust, with documentation that matches.",
-    "The product is half-built and the roadmap is stuck.",
+    "Our app is half-built and we cannot launch.",
+    "We spend hours moving information between tools.",
+    "Customers keep asking for an integration we do not have.",
+    "We need a reliable first release.",
+    "We need reliable research before making a decision.",
+    "We have client work but not enough delivery capacity."
   ],
   faq: [
     {
@@ -945,11 +986,34 @@ const siteConfig = {
     },
   ],
   serviceOptions: [
-    { slug: "product-engineering", label: "Product Engineering" },
-    { slug: "integrations-infrastructure", label: "Integrations & Infrastructure" },
-    { slug: "ai-engineering", label: "AI Engineering" },
-    { slug: "existing-product-development", label: "Existing Product Development" },
-    { slug: "other", label: "Other / not sure" },
+    {
+      "slug": "existing-product-development",
+      "label": "Fix & launch"
+    },
+    {
+      "slug": "ai-engineering",
+      "label": "Business automation & AI"
+    },
+    {
+      "slug": "integrations-infrastructure",
+      "label": "AI, API & SDK integrations"
+    },
+    {
+      "slug": "product-engineering",
+      "label": "Idea to product"
+    },
+    {
+      "slug": "business-intelligence",
+      "label": "Business & market intelligence"
+    },
+    {
+      "slug": "delivery-partner",
+      "label": "On-demand execution partner"
+    },
+    {
+      "slug": "other",
+      "label": "Other / not sure"
+    }
   ],
   projectStages: [
     { slug: "new-idea", label: "New idea" },
@@ -959,11 +1023,12 @@ const siteConfig = {
   ],
   contactMethods: ["Email", "Video call", "Either"],
   copy: {
-    brand: { name: "GWHYYY", signature: "Independent software engineer & product builder" },
+    brand: { name: "GWHYYY", signature: "Independent product & AI execution partner" },
     nav: {
       links: [
         { label: "Services", href: "/services" },
         { label: "Work", href: "/work" },
+        { label: "Partners", href: "/partners" },
         { label: "About", href: "/about" },
       ],
       availableLabel: "Available",
@@ -971,10 +1036,10 @@ const siteConfig = {
       secondaryCta: "View work",
     },
     hero: {
-      eyebrow: "Independent software engineer & product builder / Casablanca, working worldwide",
-      title: "AI-supercharged engineer who actually ships.",
+      eyebrow: "Independent product & AI execution partner / Casablanca, working worldwide",
+      title: "Bring me a problem. I’ll build the solution.",
       subline:
-        "SaaS products, mobile apps, API integrations, SDKs and AI features, built and shipped end to end by one accountable engineer.",
+        "I help founders, businesses and agencies build products, automate operations, fix unfinished software and turn information into useful decisions.",
       ctaPrimary: "Reach out",
       ctaSecondary: "Explore my work",
       proofLabel: "Shipped and operated by me",
@@ -985,12 +1050,12 @@ const siteConfig = {
       allLink: "All work",
     },
     services: {
-      heading: "One engineer, from first build to handover.",
-      body: "No account managers and no handoffs. You describe the outcome; I scope it, build it, test it, and hand over something your team can run.",
+      heading: "What can I take off your plate?",
+      body: "Choose a focused assessment, delivery sprint or ongoing partnership. You describe the problem; I scope the outcome and deliver evidence you can verify.",
     },
     contact: {
       eyebrow: "Start a conversation",
-      heading: "Tell me what you are trying to build.",
+      heading: "Tell me what you need to get done.",
       body: "A short description is enough. I will review it and reply with questions or a suggested next step. Every project is scoped and quoted individually.",
       successHeading: "Inquiry received.",
       successBody:
@@ -1015,7 +1080,7 @@ const siteConfig = {
     },
     footer: {
       blurb:
-        "Independent software engineer and product builder. I help startups and businesses ship reliable, production-ready software.",
+        "Independent practice for product delivery, automation, integration, remediation and research.",
       navigateHeading: "Navigate",
       connectHeading: "Connect",
       linkServices: "Services",
@@ -1043,13 +1108,13 @@ const siteConfig = {
       mediaLabel: "Product views",
     },
     servicesPage: {
-      heading: "Engineering services",
-      body: "Hire one engineer for the whole problem: the integration, the backend, the client, and the handover. Or bring me in for a focused piece.",
+      heading: "Solutions & services",
+      body: "Work directly with one accountable partner for a focused problem, complete delivery or ongoing capacity. No technical specification is required.",
       ctaHeading: "Not sure which service fits?",
       ctaBody: "Choose “Other / not sure” in the inquiry form and describe the problem. I will suggest the right scope.",
     },
     about: {
-      heading: "An engineer who builds products.",
+      heading: "One accountable partner, from problem to outcome.",
       body: "I am Mohamed Anas Fikhi. I work directly with the people who own the problem, from the first conversation through delivery.",
       principlesHeading: "How I work",
       principles: [
@@ -1098,7 +1163,7 @@ const siteConfig = {
       workCta: "View work",
     },
     structured: {
-      serviceName: "GWHYYY — independent software engineering and product development",
+      serviceName: "GWHYYY — independent product, automation and AI execution",
       areaServed: "Worldwide",
       geoRegion: "MA-05",
       alternateNames: ["Anas Fikhi", "anasfik"],
@@ -1109,9 +1174,9 @@ const siteConfig = {
       language: "en",
     },
     social: {
-      footerLine: "PRODUCT ENGINEERING / INTEGRATIONS / AI / EXISTING PRODUCTS",
+      footerLine: "BUILD / AUTOMATE / FIX / DISCOVER",
       caseStudyLabel: "GWHYYY / CASE STUDY",
-      portfolioLabel: "GWHYYY / INDEPENDENT SOFTWARE ENGINEER",
+      portfolioLabel: "GWHYYY / INDEPENDENT EXECUTION PARTNER",
     },
     resume: {
       eyebrow: "GWHYYY / Resume",
