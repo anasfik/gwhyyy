@@ -17,6 +17,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/work`, lastModified: updated },
     ...getProjects(content).map((project) => ({ url: `${base}/work/${project.slug}`, lastModified: updated })),
     { url: `${base}/about`, lastModified: updated },
+    { url: `${base}/partners`, lastModified: updated },
     { url: `${base}/contact`, lastModified: updated },
     { url: `${base}/resume`, lastModified: updated },
     { url: `${base}/privacy`, lastModified: sitePrivacyLastMod },
