@@ -45,7 +45,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   const hero = project.media?.[0];
   const gallery = project.media?.slice(1) ?? [];
   const related = capabilities.filter((service) => project.services?.includes(service.slug));
-  const primaryContact = related[0]?.slug ?? "other";
+  const primaryContact = related[0]?.slug ?? "not-sure";
   const url = `${seo.url}/work/${project.slug}`;
   const jsonLd = {
     "@context": "https://schema.org",
@@ -82,7 +82,8 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
               <div>
                 <p className="label text-forest">{project.category} / {project.status}</p>
                 <h1 className="display mt-4 max-w-[14ch] text-[clamp(3rem,7vw,5.8rem)] font-semibold">{project.name}</h1>
-                <p className="prose-measure mt-6 text-lg leading-8 text-muted">{project.summary}</p>
+                {project.signal && <p className="mt-4 text-sm font-medium text-forest">{text.outcomeLabel}: {project.signal}</p>}
+                <p className="prose-measure mt-4 text-lg leading-8 text-muted">{project.summary}</p>
               </div>
               <div>
                 <dl className="grid grid-cols-2 gap-x-6 gap-y-5 border-t border-line pt-5 text-sm">
@@ -111,6 +112,11 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
                     Start a similar project
                   </Link>
                 </div>
+                {project.references && project.references.length > 0 && (
+                  <p className="mt-4 text-sm text-muted">
+                    Proof: <a href="#references-title" className="underline underline-offset-2 hover:text-ink">Explore {project.references.length} source{project.references.length === 1 ? "" : "s"}</a>
+                  </p>
+                )}
               </div>
             </div>
           </div>
@@ -121,7 +127,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
             <div className="shell py-6 md:py-9">
               <figure>
                 <div className="relative aspect-[1440/950] overflow-hidden border border-line bg-raised">
-                  <Image src={hero.src} alt={hero.alt} fill priority sizes="(min-width: 1280px) 1240px, 100vw" className="object-cover object-top" />
+                  <Image src={hero.src} alt={hero.alt} fill priority sizes="(min-width: 1280px) 1240px, 100vw" className={`${hero.src.includes("diagram") || hero.src.includes("-flow") || hero.src.includes("-pipeline") ? "object-contain bg-panel" : "object-cover object-top"}`} />
                 </div>
                 {hero.caption && <figcaption className="mt-3 text-xs text-muted">{hero.caption}</figcaption>}
               </figure>
@@ -171,7 +177,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
                   {gallery.map((media) => (
                     <figure key={media.src} className={gallery.length === 3 ? "md:first:col-span-2" : ""}>
                       <div className={`relative overflow-hidden border border-line bg-raised ${gallery.length === 3 ? "aspect-[1440/950]" : "aspect-[1440/950]"}`}>
-                        <Image src={media.src} alt={media.alt} fill sizes="(min-width: 768px) 45vw, 100vw" className="object-cover object-top" />
+                        <Image src={media.src} alt={media.alt} fill sizes="(min-width: 768px) 45vw, 100vw" className={`${media.src.includes("diagram") || media.src.includes("-flow") || media.src.includes("-pipeline") ? "object-contain bg-panel" : "object-cover object-top"}`} />
                       </div>
                       {media.caption && <figcaption className="mt-2 text-xs text-muted">{media.caption}</figcaption>}
                     </figure>

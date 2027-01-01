@@ -1,9 +1,10 @@
 import { ImageResponse } from "next/og";
 import { getSiteContent } from "@/lib/site-content";
 
-export const alt = "GWHYYY — independent software engineer";
+export const alt = "GWHYYY — Mobile Developer & AI Solutions Engineer";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
+export const dynamic = "force-dynamic";
 
 export default function Image() {
   const { personal, availability, copy } = getSiteContent();

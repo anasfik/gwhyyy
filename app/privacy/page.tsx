@@ -8,11 +8,15 @@ export const revalidate = 300;
 export function generateMetadata(): Metadata {
   const { seo, copy } = getSiteContent();
   const url = `${seo.url}/privacy`;
+  const title = `Privacy — ${copy.brand.name}`;
+  const description = copy.privacy.body;
+  const images = [{ url: "/opengraph-image", width: 1200, height: 630 }];
   return {
     title: "Privacy notice",
-    description: copy.privacy.body,
+    description,
     alternates: { canonical: url },
-    openGraph: { url, title: `Privacy — ${copy.brand.name}`, description: copy.privacy.body },
+    openGraph: { url, title, description, images },
+    twitter: { card: "summary_large_image", title, description, images, creator: seo.twitterHandle },
     robots: { index: true, follow: true },
   };
 }

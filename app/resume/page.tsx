@@ -1,23 +1,29 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import PrintButton from "@/components/portfolio/PrintButton";
+import { publicDocuments } from "@/config/documents";
 import { getProjects, getSiteContent } from "@/lib/site-content";
 
-export const revalidate = 300;
+export const dynamic = "force-dynamic";
 
 export function generateMetadata(): Metadata {
   const { personal, seo } = getSiteContent();
+  const description = `Engineering résumé for ${personal.name}: Flutter and Dart SDKs, AI and API integrations, and production software delivery.`;
+  const title = `Engineering résumé | ${personal.name}`;
+  const images = [{ url: "/opengraph-image", width: 1200, height: 630 }];
   return {
-    title: "Resume — Mohamed Anas Fikhi",
-    description: `Resume of ${personal.name}, ${personal.title}.`,
+    title,
+    description,
     alternates: { canonical: `${seo.url}/resume` },
-    openGraph: { url: `${seo.url}/resume`, title: `Resume — ${personal.name}`, description: `Resume of ${personal.name}, ${personal.title}.` },
+    openGraph: { url: `${seo.url}/resume`, title, description, images },
+    twitter: { card: "summary_large_image", title, description, images, creator: seo.twitterHandle },
   };
 }
 
 export default function ResumePage() {
-  const { personal, links, seo, availability, capabilities, stackGroups, experience, copy } = getSiteContent();
-  const projects = getProjects(getSiteContent());
+  const content = getSiteContent();
+  const { personal, links, seo, availability, capabilities, stackGroups, experience, copy } = content;
+  const projects = getProjects(content);
 
   return (
     <main id="main" className="mx-auto max-w-[920px] px-5 py-10 md:px-10 md:py-16 print:max-w-none print:p-0">
@@ -30,6 +36,13 @@ export default function ResumePage() {
         <p className="label text-forest">{copy.resume.eyebrow}</p>
         <h1 className="mt-4 text-4xl font-semibold tracking-[-.055em] md:text-6xl">{personal.name}</h1>
         <p className="mt-3 text-xl">{personal.title}</p>
+        <nav aria-label="Resume downloads" className="no-print mt-5 flex flex-wrap gap-x-6 gap-y-2">
+          {[publicDocuments.mobile, publicDocuments.ai].map(({ title, path }) => (
+            <a key={path} href={path} download className="inline-flex min-h-11 items-center text-sm font-medium text-forest underline underline-offset-4">
+              {title} (PDF)
+            </a>
+          ))}
+        </nav>
         <p className="mt-6 max-w-3xl text-lg leading-8">{copy.resume.summary}</p>
         <p className="mt-4 max-w-3xl leading-7 text-muted">{personal.bio}</p>
         <address className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm not-italic">
@@ -42,6 +55,22 @@ export default function ResumePage() {
           <a href={links.linkedin} className="underline underline-offset-2">LinkedIn</a>
         </address>
       </header>
+
+      <ResumeSection title={copy.resume.sectionExperience}>
+        {experience.map((item) => (
+          <article key={item.id} className="mb-8 break-inside-avoid">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <h3 className="text-xl font-semibold">
+                {item.role},{" "}
+                <a href={item.link} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">{item.company}</a>
+              </h3>
+              <p className="font-mono text-xs text-muted">{item.period} / {item.type}</p>
+            </div>
+            <p className="mt-3 leading-7 text-muted">{item.scope}</p>
+            <p className="mt-2 text-sm">{item.stack.join(" · ")}</p>
+          </article>
+        ))}
+      </ResumeSection>
 
       <ResumeSection title={copy.resume.sectionStack}>
         <div className="grid gap-4 sm:grid-cols-2">
@@ -65,22 +94,6 @@ export default function ResumePage() {
             <p className="mt-1 text-sm text-muted">{project.role}</p>
             <p className="mt-2 leading-6 text-muted">{project.summary}</p>
             <p className="mt-2 text-sm">{project.stack.join(" · ")}</p>
-          </article>
-        ))}
-      </ResumeSection>
-
-      <ResumeSection title={copy.resume.sectionExperience}>
-        {experience.map((item) => (
-          <article key={item.id} className="mb-8 break-inside-avoid">
-            <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <h3 className="text-xl font-semibold">
-                {item.role},{" "}
-                <a href={item.link} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">{item.company}</a>
-              </h3>
-              <p className="font-mono text-xs text-muted">{item.period} / {item.type}</p>
-            </div>
-            <p className="mt-3 leading-7 text-muted">{item.scope}</p>
-            <p className="mt-2 text-sm">{item.stack.join(" · ")}</p>
           </article>
         ))}
       </ResumeSection>

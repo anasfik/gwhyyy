@@ -179,6 +179,7 @@ function initSchema(db: Database.Database) {
   if (!columns.has("submission_id")) db.exec("ALTER TABLE contacts ADD COLUMN submission_id TEXT");
   if (!columns.has("email_status")) db.exec("ALTER TABLE contacts ADD COLUMN email_status TEXT");
   if (!columns.has("notified_at")) db.exec("ALTER TABLE contacts ADD COLUMN notified_at TEXT");
+  if (!columns.has("service_details")) db.exec("ALTER TABLE contacts ADD COLUMN service_details TEXT");
 
   const prospectColumns = new Set((db.prepare("PRAGMA table_info(prospects)").all() as { name: string }[]).map((column) => column.name));
   const prospectMigrations: [string, string][] = [

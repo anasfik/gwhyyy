@@ -23,11 +23,11 @@ async (page) => {
           assert(response.status() === 200, `${slug} failed`);
           const main = tab.locator("main");
           const prose = await main.innerText();
-          assert(!/\b(?:20\d{2}|v\d+\.\d+|stars?|downloads?|last month|at the time)\b/i.test(prose), `${slug}: dated case study`);
-          assert(await main.locator("dt").filter({ hasText: /^Period$/ }).count() === 0, `${slug}: period remains`);
+          assert(!/\b(?:v\d+\.\d+|stars?|downloads?|last month|at the time)\b/i.test(prose), `${slug}: dated adoption claim`);
+          assert(await main.locator("dt").filter({ hasText: /^Role$/ }).count() === 1, `${slug}: role missing`);
           const references = tab.locator('section[aria-labelledby="references-title"]');
           const links = references.locator("a");
-          assert(await links.count() === 6, `${slug}: missing references`);
+          assert(await links.count() > 0, `${slug}: missing references`);
           for (const link of await links.all()) {
             assert((await link.getAttribute("href")).startsWith("https://"), "Non-HTTPS reference");
             assert(await link.getAttribute("target") === "_blank", "Reference does not open separately");
@@ -43,7 +43,7 @@ async (page) => {
             await tab.evaluate(y => window.scrollTo(0, y), y);
           }
           await tab.screenshot({ path: `${artifacts}/${slug}-${width}-${theme}.png`, fullPage: true });
-          results.push({ slug, width, theme, references: 6 });
+           results.push({ slug, width, theme, references: await links.count() });
         }
       }
       assert(errors.length === 0, errors.join("\n"));

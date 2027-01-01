@@ -2,6 +2,8 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { DetailDialog, useConfirmation, useUnsavedChanges, useRetainedState } from "./WorkspaceUI";
+import { parseStoredServiceDetails, serviceDetailLabel } from "@/lib/contact-details";
+import { normalizeContactService, serviceLabel as taxonomyLabel } from "@/lib/service-taxonomy";
 
 type Contact = {
   id: number;
@@ -11,6 +13,7 @@ type Contact = {
   budget: string;
   message: string;
   service: string | null;
+  service_details: string | null;
   stage: string | null;
   company: string | null;
   company_website: string | null;
@@ -148,13 +151,23 @@ export default function InquiriesManager({ initialStatus = "all", initialQuery =
                  <span className="ws-badge">{dirty ? "Unsaved edits" : "Saved"}</span>
               </div>
               <div className="mb-6 grid gap-4 border-t border-outline-variant pt-4 sm:grid-cols-3">
-                <div><span className="mb-1 block text-[11px] uppercase tracking-widest text-secondary">Service</span><span className="text-[15px]">{selected.service || "—"}</span></div>
+                <div><span className="mb-1 block text-[11px] uppercase tracking-widest text-secondary">Service</span><span className="text-[15px]">{selected.service ? taxonomyLabel(normalizeContactService(selected.service) ?? "") || selected.service : "—"}</span></div>
                 <div><span className="mb-1 block text-[11px] uppercase tracking-widest text-secondary">Project stage</span><span className="text-[15px]">{selected.stage || "—"}</span></div>
                 <div><span className="mb-1 block text-[11px] uppercase tracking-widest text-secondary">Company</span><span className="text-[15px]">{selected.company || "—"}</span></div>
                 <div><span className="mb-1 block text-[11px] uppercase tracking-widest text-secondary">Received</span><span className="font-mono text-[12px]">{selected.created_at}</span></div>
                 <div><span className="mb-1 block text-[11px] uppercase tracking-widest text-secondary">Email delivery</span><span className="text-[15px]">{selected.email_status || "—"}</span></div>
                 <div><span className="mb-1 block text-[11px] uppercase tracking-widest text-secondary">Source</span><span className="text-[15px]">{selected.source || "Direct"}</span></div>
               </div>
+              {Object.keys(parseStoredServiceDetails(selected.service_details)).length > 0 && (
+                <div className="mb-6 border-t border-outline-variant pt-4">
+                  <span className="mb-2 block text-[11px] uppercase tracking-widest text-secondary">Service details</span>
+                  <dl className="grid gap-3 sm:grid-cols-2">
+                    {Object.entries(parseStoredServiceDetails(selected.service_details)).map(([key, value]) => (
+                      <div key={key}><dt className="text-[11px] uppercase tracking-widest text-secondary">{serviceDetailLabel(key)}</dt><dd className="mt-0.5 text-[14px] leading-6">{value}</dd></div>
+                    ))}
+                  </dl>
+                </div>
+              )}
               <p className="mb-6 whitespace-pre-wrap text-[16px] leading-7">{selected.message}</p>
               <fieldset disabled={saving}><div className="grid gap-4 border-t border-outline-variant pt-4 lg:grid-cols-2">
                  <label className="ws-field">Qualification notes<textarea rows={3} maxLength={5000} value={notes} onChange={(e) => setNotes(e.target.value)} /></label>
@@ -187,7 +200,7 @@ export default function InquiriesManager({ initialStatus = "all", initialQuery =
                     <tr key={row.id}>
                       <td className="px-4 py-4 font-mono text-[11px] uppercase">{row.status}</td>
                       <td className="px-4 py-4"><div className="text-sm font-medium">{row.email}</div><div className="text-xs text-secondary">{row.name} · {row.created_at.slice(0, 10)}</div></td>
-                      <td className="px-4 py-4 text-xs">{row.service || "—"}</td>
+                      <td className="px-4 py-4 text-xs">{row.service ? taxonomyLabel(normalizeContactService(row.service) ?? "") || row.service : "—"}</td>
                       <td className="px-4 py-4 text-xs uppercase">{row.lead_stage}</td>
                       <td className="px-4 py-4 font-mono text-xs">{row.follow_up_at ?? "—"}</td>
                       <td className="px-4 py-4 text-right"><button className="ws-button" aria-label={`Open inquiry from ${row.name}`} onClick={()=>open(row)}>Open</button></td>

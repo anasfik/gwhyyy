@@ -2,6 +2,15 @@ import { defaultSiteContent, type SiteConfig } from "../config/site";
 
 // Refresh only the shipped wording; keep dashboard edits and the stored document intact.
 export function refreshPublicCopy(content: SiteConfig): SiteConfig {
+  // Current dashboard documents are authoritative, except for the known incorrect package URL.
+  if (content.schemaVersion >= 5) return {
+    ...content,
+    projects: content.projects.map((project) => project.slug !== "dart-nostr" ? project : {
+      ...project,
+      link: project.link === "https://pub.dev/packages/nostr" ? "https://pub.dev/packages/dart_nostr" : project.link,
+      ...(project.references && { references: project.references.map((reference) => ({ ...reference, href: reference.href === "https://pub.dev/packages/nostr" ? "https://pub.dev/packages/dart_nostr" : reference.href })) }),
+    }),
+  };
   // Same legacy string, different new text in summary than in the hero subline.
   const OLD_SUMMARY = "I help startups and businesses turn ideas, technical challenges, and unfinished products into reliable, production-ready software.";
   const OLD_BIO = "I am an independent software engineer and product builder based in Casablanca. I help startups and businesses turn ideas, technical challenges, and unfinished products into reliable, production-ready software. My work spans product engineering, integrations, AI features, and existing products, with Flutter, Dart, backend systems, APIs, and developer tooling as specializations.";
@@ -45,6 +54,7 @@ export function refreshPublicCopy(content: SiteConfig): SiteConfig {
         ...defaultSiteContent.faq.filter((entry) => !content.faq.some((existing) => existing.question === entry.question)),
       ]
     : content.faq;
+  const correctNostrLink = (url: string) => url === "https://pub.dev/packages/nostr" ? "https://pub.dev/packages/dart_nostr" : url;
   return {
     ...content,
     seo: {
@@ -63,7 +73,13 @@ export function refreshPublicCopy(content: SiteConfig): SiteConfig {
     faq,
     // Replace the requested shipped case-study editions, not later dashboard replacements.
     projects: content.projects.map(project => {
-      if (!legacySignals[project.slug] || project.signal !== legacySignals[project.slug]) return project;
+      if (!legacySignals[project.slug] || project.signal !== legacySignals[project.slug]) {
+        return project.slug === "dart-nostr"
+          ? { ...project, link: correctNostrLink(project.link), ...(project.references && {
+              references: project.references.map(reference => ({ ...reference, href: correctNostrLink(reference.href) })),
+            }) }
+          : project;
+      }
       const replacement = defaultSiteContent.projects.find(item => item.slug === project.slug)!;
       return { ...replacement, order: project.order, featured: project.featured, media: project.media?.map(media => {
         const updated = replacement.media?.find(item => item.src === media.src);

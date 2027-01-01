@@ -1,18 +1,23 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import SiteShell from "@/components/layout/SiteShell";
+import { publicDocuments } from "@/config/documents";
 import { getSiteContent } from "@/lib/site-content";
 
-export const revalidate = 300;
+export const dynamic = "force-dynamic";
 
 export function generateMetadata(): Metadata {
-  const { seo, copy } = getSiteContent();
+  const { seo } = getSiteContent();
   const url = `${seo.url}/services`;
+  const title = "Mobile Development & AI Solutions Services";
+  const description = "Flutter mobile development, practical AI integration, and a Freedom Tech specialty. Explore project proof and choose how to start.";
+  const images = [{ url: "/opengraph-image", width: 1200, height: 630 }];
   return {
-    title: "Software Engineering Services",
-    description: copy.servicesPage.body,
+    title,
+    description,
     alternates: { canonical: url },
-    openGraph: { url, title: `Services — ${copy.brand.name}`, description: copy.servicesPage.body, images: [{ url: "/opengraph-image", width: 1200, height: 630 }] },
+    openGraph: { url, title, description, images },
+    twitter: { card: "summary_large_image", title, description, images, creator: seo.twitterHandle },
   };
 }
 
@@ -57,7 +62,12 @@ export default function ServicesPage() {
             <p className="label text-muted">Services / {String(capabilities.length).padStart(2, "0")}</p>
             <h1 className="display mt-5 max-w-[15ch] text-[clamp(3rem,7vw,5.5rem)] font-semibold">{copy.servicesPage.heading}</h1>
           </div>
-          <p className="max-w-xl text-lg leading-8 text-muted">{copy.servicesPage.body}</p>
+          <div>
+            <p className="max-w-xl text-lg leading-8 text-muted">{copy.servicesPage.body}</p>
+            <a href={publicDocuments.capabilities.path} download className="link-arrow mt-4 inline-flex min-h-11 items-center underline underline-offset-4">
+              Download capabilities (PDF)
+            </a>
+          </div>
         </div>
       </header>
 
@@ -81,6 +91,11 @@ export default function ServicesPage() {
                   </li>
                 ))}
               </ul>
+              {service.engagements && (
+                <p className="mt-5 text-sm leading-6 text-muted">
+                  Engagement shapes: {service.engagements.map((engagement) => engagement.title).join(" · ")}
+                </p>
+              )}
               <Link href={`/services/${service.slug}`} data-track={`service_cta:${service.slug}`} className="link-arrow mt-7 inline-flex items-center gap-2 border-b border-ink pb-1 text-sm font-medium">
                 Explore this service <span aria-hidden="true">→</span>
               </Link>
@@ -89,13 +104,18 @@ export default function ServicesPage() {
         ))}
       </div>
 
+      <section className="shell py-12">
+        <h2 className="display text-3xl font-semibold">How to start</h2>
+        <p className="prose-measure mt-4 leading-7 text-muted">Start with an assessment for an unclear blocker, a delivery sprint for a defined outcome, or <Link href="/partners" className="underline underline-offset-4">ongoing delivery support</Link> if your team needs recurring capacity.</p>
+      </section>
+
       <section className="bg-signal">
         <div className="shell flex flex-col gap-7 py-12 md:flex-row md:items-end md:justify-between md:py-16">
           <div>
             <h2 className="display max-w-[18ch] text-3xl font-semibold md:text-5xl">{copy.servicesPage.ctaHeading}</h2>
             <p className="mt-4 max-w-xl text-sm leading-6 text-ink/75">{copy.servicesPage.ctaBody}</p>
           </div>
-          <Link href="/contact?service=other" className="inline-flex min-h-12 shrink-0 items-center bg-ink px-6 text-sm font-medium text-paper hover:bg-forest">
+          <Link href="/contact?service=not-sure" className="inline-flex min-h-12 shrink-0 items-center bg-ink px-6 text-sm font-medium text-paper hover:bg-forest">
             {copy.nav.primaryCta}
           </Link>
         </div>

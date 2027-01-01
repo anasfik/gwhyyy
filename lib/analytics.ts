@@ -1,5 +1,6 @@
 import type Database from "better-sqlite3";
 import { EMPTY_ATTRIBUTION, normalizeAttribution, type Attribution } from "./attribution";
+import { CONTACT_SERVICE_OPTIONS, normalizeContactService } from "./service-taxonomy";
 
 // An archived inquiry was dismissed, not converted. Counting it as a lead inflates the contact rate.
 const LIVE = "lead_stage <> 'archived' AND status <> 'archived'";
@@ -7,6 +8,20 @@ const PRODUCTION_PRODUCT = "gwhyyy";
 const PRODUCTION_ENVIRONMENT = "production";
 
 export type AnalyticsContext = { product: string; environment: string };
+export type ServiceInquiries = { service: string; label: string; inquiries: number; qualified: number };
+
+export function buildServiceInquiries(db: Database.Database, days: number): ServiceInquiries[] {
+  const result = CONTACT_SERVICE_OPTIONS.map(({ slug, label }) => ({ service: slug, label, inquiries: 0, qualified: 0 }));
+  const rows = db.prepare(`SELECT service, lead_stage, COUNT(*) AS count FROM contacts WHERE ${LIVE} AND created_at >= datetime('now', ?) GROUP BY service, lead_stage`)
+    .all(`-${normalizeWindowDays(days)} days`) as { service: string; lead_stage: string; count: number }[];
+  for (const row of rows) {
+    const service = normalizeContactService(row.service) ?? "not-sure";
+    const total = result.find((entry) => entry.service === service)!;
+    total.inquiries += row.count;
+    if (row.lead_stage === "qualified") total.qualified += row.count;
+  }
+  return result;
+}
 
 export function countLiveContacts(db: Database.Database, sinceDays?: number): number {
   const where = sinceDays === undefined ? LIVE : `${LIVE} AND created_at >= datetime('now', ?)`;
